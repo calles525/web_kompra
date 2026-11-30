@@ -18,9 +18,9 @@
   "dependencies": {
     "@astrojs/check": "0.9.9",
     "@astrojs/mdx": "7.0.0",
+    "@astrojs/netlify": "^8.2.14",
     "@astrojs/react": "6.0.0",
     "@astrojs/sitemap": "3.7.3",
-    "@astrojs/vercel": "^11.0.0",
     "@digi4care/astro-google-tagmanager": "^2.0.0",
     "@justinribeiro/lite-youtube": "^1.9.0",
     "astro": "7.0.3",

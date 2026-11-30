@@ -33,3 +33,4 @@
 - [x] Link descarga Play Store actualizado: https://play.google.com/store/apps/details?id=com.nexologic.kompramas (config + hero + header).
 - [x] Simulador responsive: grid 1/3 cols, min-w-0, truncate/ellipsis + title en montos para evitar desborde móvil.
 - [x] Email confirmación en /api/contact y /api/lead (Gmail SMTP nodemailer, GHL opcional en dev).
+- [x] Preparado para Netlify: @astrojs/netlify adapter, netlify.toml pnpm, .netlify ignore, env example.

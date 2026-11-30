@@ -1,4 +1,4 @@
-# Automark - Free Tailwind CSS & Astro Starter Website Template
+﻿# Automark - Free Tailwind CSS & Astro Starter Website Template
 
 #### Preview
 
@@ -40,3 +40,4 @@ Design and code is completely written by Themefisher and development team.
  - Licensed cover under [MIT]
  - Image license: Demonstration purposes only.
  - Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+
