@@ -1,0 +1,5 @@
+$ concurrently "node scripts/themeGenerator.js --watch" "astro dev"
+[0] ✅ Theme CSS generated successfully at: C:\laragon\www\Page_Kompra_Web\src\styles\generated-theme.css
+[0] 👁️  Watching for changes to: C:\laragon\www\Page_Kompra_Web\src\config\theme.json
+[1] {"message":"Dev server running at http://localhost:4321 (pid 13672)\n  Stop:   astro dev stop\n  Status: astro dev status\n  Logs:   astro dev logs","label":"SKIP_FORMAT","level":"info"}
+[1] astro dev exited with code 0

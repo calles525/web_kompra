@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Kompra+ | Compra hoy, paga en cuotas",
+    "base_url": "https://kompra.plus",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/logo kompra.ico",
+    "logo": "/images/logo.svg",
+    "logo_width": "160",
+    "logo_height": "45",
+    "logo_text": "Kompra+"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "/api/contact",
+    "checklist_form_action": "/api/lead",
+    "apply_form_action": "/api/lead",
+    "copyright": "Copyright &copy; 2026 <strong>Kompra+</strong>. Todos los derechos reservados.",
+    "footer_tagline": "Compra hoy, paga despues. La app que conecta a las personas con tiendas aliadas para comprar a crédito, sin tarjeta y con un plan de pagos claro desde el primer día.",
+    "footer_email": "kompra.mas.ve@gmail.com",
+    "footer_phone": "+584245283266",
+    "model_disclaimer": "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda."
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Descargar app",
+    "link": "https://play.google.com/store/apps/details?id=com.nexologic.kompramas"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "Kompra+",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "Kompra+ conecta a las personas con tiendas aliadas para comprar a crédito, sin tarjeta y con un plan de pagos claro desde el primer día."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "main": [
+    { "name": "Qué es", "url": "#que-es" },
+    { "name": "Cómo funciona", "url": "#como-funciona" },
+    { "name": "Funciones", "url": "#funciones" },
+    { "name": "Niveles", "url": "#niveles" },
+    { "name": "Beneficios", "url": "#beneficios" },
+    { "name": "Contacto", "url": "#contacto" }
+  ],
+  "footer_col_1_title": "Kompra+",
+  "footer_col_2_title": "Secciones",
+  "footer_col_3_title": "Legal",
+  "footer_primary": [
+    { "name": "Inicio", "url": "#inicio" },
+    { "name": "Qué es", "url": "#que-es" },
+    { "name": "Cómo funciona", "url": "#como-funciona" },
+    { "name": "Contacto", "url": "#contacto" }
+  ],
+  "footer_resource": [
+    { "name": "Funciones", "url": "#funciones" },
+    { "name": "Niveles", "url": "#niveles" },
+    { "name": "Beneficios", "url": "#beneficios" }
+  ],
+  "footer_legal": [
+    { "name": "Política de privacidad", "url": "/privacy-policy" },
+    { "name": "Términos y condiciones", "url": "/term-and-condition" }
+  ]
+}

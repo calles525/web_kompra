@@ -1,0 +1,35 @@
+﻿# Kompra+ - Single Page Landing
+
+## Estado
+- [x] Dev server corriendo en http://localhost:4321
+- [x] <title> limpio verificado en home.
+
+## Plan actual
+- [x] Actualizar proyecto.txt con alcance single-page.
+- [x] Identidad PDF en src/config/theme.json (Cobalto #1F4BFF, Coral #FF6A3D, Marino #0E1A3D, Celeste #7FA2FF, Niebla #EDF2FF) + Sora 400/600/700.
+- [x] Regenerar src/styles/generated-theme.css.
+- [x] Actualizar src/config/config.json (CTA a #contacto, metadata/disclaimer Kompra+).
+- [x] Actualizar src/config/menu.json a anclas single-page.
+- [x] Header.astro: anclas, logo símbolo + Kompra+, CTA.
+- [x] Footer.astro: cierre single-page, legal, aviso.
+- [x] src/pages/index.astro: landing única con Hero, Qué es, 4 pasos, Funciones (simulador/tiendas/pedidos-pagos), Niveles, Beneficios/Valores, Contacto/CTA.
+- [x] Simulador interactivo JS inline y formulario a /api/lead (mantiene endpoint).
+- [x] Verificación rápida de residuos de marca vieja: sin matches Automark/Themefisher/ThemeWagon/Get This Template/Menu Open-Close.
+- [ ] QA visual responsive completo (mobile/tablet/desktop) y ajuste fino de espaciados.
+- [ ] Pulir páginas secundarias heredadas si se navegan directo (no son parte de la landing principal).
+- [ ] Revisar assets/ilustraciones heredadas no usadas en home.
+
+## Reglas cumplidas
+- Colores PDF aplicados en theme y componentes clave.
+- Sora 400/600/700 configurada.
+- Aviso visible: "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda."
+- Modelo: "Kompra+ conecta, la tienda acredita." Pagos directos a cuenta de tienda aliada.
+- No se rompieron env vars/endpoints API.
+
+- [x] Mobile nav: cerrar menú al hacer clic en enlace/ancla (public/scripts/main.js).
+- [x] Logo Google Play agregado en CTAs 'Descargar app' (Header desktop/mobile + Hero).
+- [x] Favicon cambiado a /images/logo kompra.ico; logo navbar usa /images/logo kompra.svg (assets en public/images).
+- [x] Footer: enlaces reparados (z-index + nav-menu-bg pointer-events:none) y anclas compatibles con Lenis.
+- [x] Link descarga Play Store actualizado: https://play.google.com/store/apps/details?id=com.nexologic.kompramas (config + hero + header).
+- [x] Simulador responsive: grid 1/3 cols, min-w-0, truncate/ellipsis + title en montos para evitar desborde móvil.
+- [x] Email confirmación en /api/contact y /api/lead (Gmail SMTP nodemailer, GHL opcional en dev).

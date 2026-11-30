@@ -1,0 +1,296 @@
+---
+import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
+
+const title = "Kompra+ | Compra hoy, paga en cuotas";
+const description = "La app que conecta a las personas con tiendas aliadas para comprar a crédito, sin tarjeta y con un plan de pagos claro desde el primer día.";
+const disclaimer = "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda.";
+---
+
+<Base title={title} meta_title={title} description={description}>
+  <section id="inicio" class="section-ph pt-28 lg:pt-36 relative overflow-hidden">
+    <div class="absolute inset-0 -z-20 bg-gradient-to-b from-[#0E1A3D] via-[#12214A] to-[#0E1A3D]"></div>
+    <div class="absolute -top-20 -left-20 size-96 rounded-full bg-[#1F4BFF]/25 blur-3xl -z-10"></div>
+    <div class="absolute top-40 right-0 size-96 rounded-full bg-[#7FA2FF]/20 blur-3xl -z-10"></div>
+    <div class="container grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDF2FF]/10 border border-[#7FA2FF]/30 text-[#EDF2FF] text-sm mb-6">App Android · Aprobación en minutos · Hasta 12 cuotas</span>
+        <h1 class="text-h2 md:text-h1 mb-6 text-white">Compra hoy, <span class="text-[#7FA2FF]">paga despues.</span></h1>
+        <p class="text-lg text-[#DCE6FF] mb-8 max-w-2xl">La app que conecta a las personas con tiendas aliadas para comprar a crédito, sin tarjeta y con un plan de pagos claro desde el primer día.</p>
+        <div class="flex flex-wrap gap-4 mb-8">
+          <a href="https://play.google.com/store/apps/details?id=com.nexologic.kompramas" target="_blank" rel="noopener noreferrer" class="btn btn-primary inline-flex items-center gap-3">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 2.8c-.3.3-.5.8-.5 1.4v15.6c0 .6.2 1.1.5 1.4l.1.1 8.7-8.7v-.2L3.6 2.7l-.1.1Z" fill="#7FA2FF"/><path d="m15.3 15.7-2.9-2.9v-.2l2.9-2.9.1.1 3.4 1.9c1 .6 1 .6 0 1.2l-3.4 1.8h-.1Z" fill="#FF6A3D"/><path d="M15.4 15.6 12.3 12.5 3.5 21.3c.3.4.9.4 1.5.1l10.4-5.8Z" fill="#1F4BFF"/><path d="M15.4 9.4 5 .5C4.4.2 3.8.2 3.5.6l8.8 8.8 3.1-3Z" fill="#EDF2FF"/></svg>
+            <span>Descargar en Google Play</span>
+          </a>
+          <a href="#como-funciona" class="btn btn-outline">Cómo funciona</a>
+        </div>
+        <div class="flex flex-wrap gap-3 text-sm text-[#DCE6FF]">
+          <span class="px-3 py-2 rounded-xl bg-[#1F4BFF]/15 border border-[#1F4BFF]/30">Sin tarjeta de crédito</span>
+          <span class="px-3 py-2 rounded-xl bg-[#FF6A3D]/15 border border-[#FF6A3D]/30">Plan claro desde el día 1</span>
+          <span class="px-3 py-2 rounded-xl bg-[#7FA2FF]/15 border border-[#7FA2FF]/30">Datos cifrados</span>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="rounded-[2rem] bg-[#EDF2FF] text-[#0E1A3D] p-6 md:p-8 shadow-2xl border border-[#7FA2FF]/30 max-w-xl ml-auto">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <p class="text-sm font-semibold text-[#1F4BFF]">Cupo disponible</p>
+              <div class="flex items-center gap-3">
+                <p class="text-4xl font-bold">$12.480,00</p>
+                <span class="inline-grid place-items-center size-9 rounded-full bg-[#7FA2FF]/20 text-[#1F4BFF]" title="Ocultar montos">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </span>
+              </div>
+              <p class="text-sm text-[#0E1A3D]/70">Usado $2.520,00 de $15.000,00</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-full bg-[#FF6A3D]/15 text-[#FF6A3D] text-xs font-semibold">Sin tarjeta de crédito</div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 mb-5">
+            <div class="rounded-2xl bg-white p-4 border border-[#7FA2FF]/25">
+              <p class="text-xs text-[#0E1A3D]/60 mb-1">Ejemplo de cuotas</p>
+              <p class="text-2xl font-bold text-[#0E1A3D]">6 x $80.000</p>
+              <p class="text-sm text-[#1F4BFF] font-semibold">o $156,20 / cuota</p>
+            </div>
+            <div class="rounded-2xl bg-[#0E1A3D] p-4 text-[#EDF2FF]">
+              <p class="text-xs text-[#7FA2FF] mb-2">Progreso</p>
+              <p class="font-semibold mb-2">Cuota 7 de 12</p>
+              <div class="h-2.5 rounded-full bg-[#7FA2FF]/25 overflow-hidden"><div class="h-full w-7/12 bg-[#FF6A3D] rounded-full"></div></div>
+              <p class="text-xs mt-2 text-[#DCE6FF]">7 cuotas pagadas · a tiempo</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-[#1F4BFF]/8 border border-[#1F4BFF]/20 p-4 flex items-center gap-4">
+            <svg width="52" height="52" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1F4BFF"/><path d="M22 2 A20 20 0 0 1 42 22 L22 22 Z" fill="#FF6A3D"/><path d="M22 10V34M10 22H34" stroke="#EDF2FF" stroke-width="4" stroke-linecap="round"/></svg>
+            <p class="text-sm text-[#0E1A3D]"><span class="font-semibold">Kompra+</span> te muestra el plan completo antes de aceptar: total, inicial y calendario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="que-es" class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container">
+      <div class="max-w-3xl mb-12">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Qué es Kompra+</p>
+        <h2 class="text-h3 md:text-h2 text-[#0E1A3D] mb-4">Crédito claro, simple y cercano.</h2>
+        <p class="text-lg text-[#0E1A3D]/75">Kompra+ conecta personas con tiendas aliadas para comprar en cuotas, sin tarjeta y con transparencia desde el primer día.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white p-7 border border-[#7FA2FF]/25 shadow-sm"><div class="size-12 rounded-2xl bg-[#FF6A3D]/15 text-[#FF6A3D] grid place-items-center mb-4 font-bold">!</div><h3 class="text-h5 text-[#0E1A3D] mb-3">El problema</h3><p class="text-[#0E1A3D]/75">Sin tarjeta, comprar a crédito suele implicar papeleo, filas y planes poco claros que generan desconfianza.</p></div>
+        <div class="rounded-3xl bg-white p-7 border border-[#7FA2FF]/25 shadow-sm"><div class="size-12 rounded-2xl bg-[#1F4BFF]/15 text-[#1F4BFF] grid place-items-center mb-4 font-bold">✓</div><h3 class="text-h5 text-[#0E1A3D] mb-3">La solución</h3><p class="text-[#0E1A3D]/75">Cupo visible en el teléfono, compras confirmadas en la app, calendario antes de aceptar y pagos en dos pasos.</p></div>
+        <div class="rounded-3xl bg-[#0E1A3D] p-7 text-[#EDF2FF]"><div class="size-12 rounded-2xl bg-[#7FA2FF]/20 text-[#7FA2FF] grid place-items-center mb-4 font-bold">+</div><h3 class="text-h5 text-white mb-3">El modelo</h3><p class="text-[#DCE6FF] mb-4"><strong class="text-white">Kompra+ conecta, la tienda acredita.</strong> Kompra+ registra la compra, ordena el plan y lleva el historial.</p><p class="text-sm text-[#9FB2D9]">El crédito lo otorga cada tienda aliada y los pagos van directo a su cuenta.</p></div>
+      </div>
+      <div class="mt-8 rounded-2xl border-l-4 border-[#FF6A3D] bg-white p-5 text-[#0E1A3D] font-medium">{disclaimer}</div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="section bg-white text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-14"><p class="text-[#1F4BFF] font-semibold mb-2">Cómo funciona</p><h2 class="text-h3 md:text-h2 text-[#0E1A3D] mb-4">Tu compra en 4 pasos</h2><p class="text-[#0E1A3D]/75">Un flujo simple, transparente y diseñado para que siempre sepas qué pagar y cuándo.</p></div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div class="rounded-3xl p-6 bg-[#EDF2FF] border border-[#7FA2FF]/25"><div class="text-[#1F4BFF] font-bold text-sm mb-3">PASO 1</div><h3 class="text-xl font-bold mb-3">Crea tu cuenta</h3><p class="text-sm text-[#0E1A3D]/75">Cédula por ambos lados + selfie. Respuesta en minutos con cupo al instante, datos cifrados de extremo a extremo, ingreso con huella y contraseña visible como alternativa.</p></div>
+        <div class="rounded-3xl p-6 bg-[#EDF2FF] border border-[#7FA2FF]/25"><div class="text-[#1F4BFF] font-bold text-sm mb-3">PASO 2</div><h3 class="text-xl font-bold mb-3">Compra en tienda aliada</h3><p class="text-sm text-[#0E1A3D]/75">Online con “Pagar con Kompra+” o en el local. La tienda registra el pedido y te llega la notificación para revisar el plan.</p></div>
+        <div class="rounded-3xl p-6 bg-[#EDF2FF] border border-[#7FA2FF]/25"><div class="text-[#1F4BFF] font-bold text-sm mb-3">PASO 3</div><h3 class="text-xl font-bold mb-3">Revisa y acepta el plan</h3><p class="text-sm text-[#0E1A3D]/75">Total, inicial y calendario de cuotas visibles antes de confirmar. Sin sorpresas ni letra pequeña.</p></div>
+        <div class="rounded-3xl p-6 bg-[#0E1A3D] text-[#EDF2FF] border border-[#7FA2FF]/25"><div class="text-[#FF6A3D] font-bold text-sm mb-3">PASO 4</div><h3 class="text-xl font-bold mb-3 text-white">Paga y sube de nivel</h3><p class="text-sm text-[#DCE6FF]">Paga en dólares o bolívares a tasa BCV del día, directo a la tienda en dos pasos registrando referencia. Cada pago a tiempo suma a tu nivel.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="funciones" class="section bg-[#0E1A3D] text-[#EDF2FF]">
+    <div class="container">
+      <div class="max-w-3xl mb-12"><p class="text-[#7FA2FF] font-semibold mb-2">Funciones y vistas clave</p><h2 class="text-h3 md:text-h2 text-white mb-4">Todo lo importante, en una sola experiencia</h2><p class="text-[#DCE6FF]">Simulador, tiendas aliadas, pedidos, cuotas y pagos en 2 pasos integrados en Kompra+.</p></div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-[#15244D] border border-[#7FA2FF]/20 p-6 md:p-8">
+          <h3 class="text-2xl font-bold text-white mb-2">Simulador interactivo de cuota</h3>
+          <p class="text-[#9FB2D9] mb-6">Calcula tu plan antes de aceptar. Plazos de 3, 6, 12 meses y 18 meses desde Nivel 4.</p>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <label class="block"><span class="text-[#DCE6FF]">Monto a financiar (hasta cupo)</span><input id="sim-monto" type="range" min="500" max="12480" value="8000" class="w-full mt-2 accent-[#1F4BFF]"><div class="mt-1 font-semibold text-white">$<span id="sim-monto-val">8000</span></div></label>
+            <label class="block min-w-0"><span class="text-[#DCE6FF]">Inicial (20%)</span><div class="mt-3 rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/20 text-white font-semibold whitespace-nowrap overflow-hidden text-ellipsis">$<span id="sim-inicial">1600.00</span></div></label>
+            <label class="block min-w-0"><span class="text-[#DCE6FF]">Plazo</span><select id="sim-plazo" class="w-full mt-2 rounded-xl bg-[#0E1A3D] border border-[#7FA2FF]/30 p-3 text-white"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option><option value="18">18 meses (Nivel 4)</option></select></label>
+            <label class="block min-w-0"><span class="text-[#DCE6FF]">Costo del financiamiento</span><div class="mt-3 rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/20 text-[#FF6A3D] font-semibold whitespace-nowrap overflow-hidden text-ellipsis">$<span id="sim-costo">384.00</span></div></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+            <div class="rounded-xl bg-[#0E1A3D] p-4 border border-[#7FA2FF]/20 min-w-0"><div class="text-xs text-[#9FB2D9]">Financiado</div><div class="font-bold text-white text-sm sm:text-base whitespace-nowrap overflow-hidden text-ellipsis" title="$6400.00">$<span id="sim-financiado">6400.00</span></div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-4 border border-[#7FA2FF]/20 min-w-0"><div class="text-xs text-[#9FB2D9]">Total a pagar</div><div class="font-bold text-white text-sm sm:text-base whitespace-nowrap overflow-hidden text-ellipsis" title="$6784.00">$<span id="sim-total">6784.00</span></div></div>
+            <div class="rounded-xl bg-[#1F4BFF] p-4 min-w-0"><div class="text-xs text-[#EDF2FF]/80">Cuota mensual</div><div class="font-bold text-white text-sm sm:text-base whitespace-nowrap overflow-hidden text-ellipsis" title="$1130.67">$<span id="sim-cuota">1130.67</span></div></div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#15244D] border border-[#7FA2FF]/20 p-6 md:p-8">
+          <h3 class="text-2xl font-bold text-white mb-2">Dónde comprar</h3>
+          <p class="text-[#9FB2D9] mb-5">Lista y mapa con filtros por cercanía, inicial, máximo de cuotas y nivel disponible. Ejemplos del PDF.</p>
+          <div class="flex flex-wrap gap-2 mb-4 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-[#1F4BFF]/20 text-[#DCE6FF]">Tecnología</span><span class="px-3 py-1.5 rounded-full bg-[#7FA2FF]/15 text-[#DCE6FF]">Hogar</span><span class="px-3 py-1.5 rounded-full bg-[#7FA2FF]/15 text-[#DCE6FF]">Moda</span><span class="px-3 py-1.5 rounded-full bg-[#7FA2FF]/15 text-[#DCE6FF]">Motos</span><span class="px-3 py-1.5 rounded-full bg-[#FF6A3D]/20 text-[#FF6A3D]">Cercanía</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Rueda Motos</div><div class="text-[#9FB2D9]">Motos · 12 cuotas · Nivel 1</div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Casa Nube</div><div class="text-[#9FB2D9]">Hogar · 6 cuotas · Inicial 20%</div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Orbe</div><div class="text-[#9FB2D9]">Tecnología · 12 cuotas</div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Trama</div><div class="text-[#9FB2D9]">Moda · 3 cuotas</div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Voltia</div><div class="text-[#9FB2D9]">Tecnología · 18 cuotas N4</div></div>
+            <div class="rounded-xl bg-[#0E1A3D] p-3 border border-[#7FA2FF]/15"><div class="font-semibold text-white">Tienda Sol / Electro Max</div><div class="text-[#9FB2D9]">Aliadas · listado y mapa</div></div>
+          </div>
+          <p class="text-xs text-[#9FB2D9] mt-4">*Tiendas mostradas como ejemplo visual del producto.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mt-6">
+        <div class="rounded-3xl bg-[#15244D] border border-[#7FA2FF]/20 p-6 md:p-8">
+          <h3 class="text-2xl font-bold text-white mb-4">Pedidos, cuotas y progreso</h3>
+          <div class="space-y-3 mb-5 text-sm">
+            <div class="flex justify-between rounded-xl bg-[#0E1A3D] p-4 border border-[#7FA2FF]/15"><span><span class="text-white font-semibold">Pedido pendiente</span> · Tienda Principal</span><span class="text-[#FF6A3D]">Por confirmar</span></div>
+            <div class="flex justify-between rounded-xl bg-[#0E1A3D] p-4 border border-[#7FA2FF]/15"><span><span class="text-white font-semibold">Pedido pendiente</span> · Sucursal Norte</span><span class="text-[#FF6A3D]">Por confirmar</span></div>
+          </div>
+          <div class="rounded-2xl bg-[#0E1A3D] p-5 border border-[#1F4BFF]/30">
+            <div class="flex justify-between items-center mb-2"><span class="font-semibold text-white">Cuota 7 de 12</span><span class="text-xs px-2 py-1 rounded-full bg-[#1F4BFF]/20 text-[#7FA2FF]">Compra aprobada</span></div>
+            <div class="h-3 rounded-full bg-[#7FA2FF]/20 overflow-hidden mb-3"><div class="h-full w-[58%] bg-[#FF6A3D]"></div></div>
+            <div class="flex gap-3 text-xs"><span class="px-3 py-1.5 rounded-lg bg-[#1F4BFF] text-white">Pagar en orden</span><span class="px-3 py-1.5 rounded-lg bg-[#7FA2FF]/15 text-[#DCE6FF]">Adelantar cuota</span></div>
+            <p class="text-xs text-[#9FB2D9] mt-3">Historial en USD y Bs con etiquetas “A tiempo”.</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#15244D] border border-[#7FA2FF]/20 p-6 md:p-8">
+          <h3 class="text-2xl font-bold text-white mb-4">Pagos en 2 pasos</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-[#0E1A3D] p-5 border border-[#7FA2FF]/15"><div class="text-[#7FA2FF] text-sm font-semibold mb-2">Paso 1</div><p class="text-white font-semibold mb-2">Monto a pagar</p><p class="text-sm text-[#DCE6FF]">$156,20 USD</p><p class="text-sm text-[#DCE6FF]">Equivalente en Bs a tasa BCV</p><p class="text-xs text-[#9FB2D9] mt-2">Pago parcial o total.</p></div>
+            <div class="rounded-2xl bg-[#0E1A3D] p-5 border border-[#7FA2FF]/15"><div class="text-[#FF6A3D] text-sm font-semibold mb-2">Paso 2</div><p class="text-white font-semibold mb-2">Datos y referencia</p><p class="text-sm text-[#DCE6FF]">Datos bancarios de la tienda + botón copiar.</p><p class="text-sm text-[#DCE6FF] mt-2">Registra la referencia en la app.</p></div>
+          </div>
+          <div class="mt-4 rounded-xl bg-[#1F4BFF]/15 border border-[#1F4BFF]/30 p-4 text-sm text-[#DCE6FF]">Pagos directos a la cuenta de la tienda aliada. Kompra+ registra y organiza el historial.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="niveles" class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container">
+      <div class="max-w-3xl mb-12"><p class="text-[#1F4BFF] font-semibold mb-2">Escalera de 6 niveles</p><h2 class="text-h3 md:text-h2 text-[#0E1A3D] mb-4">Paga a tiempo y desbloquea más plazo</h2><p class="text-[#0E1A3D]/75">Sube por cuotas a tiempo o monto acumulado. Más progreso, más confianza, más posibilidades.</p></div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25"><div class="text-sm font-bold text-[#1F4BFF] mb-2">Nivel 1</div><h3 class="text-xl font-bold mb-2">Inicio</h3><p class="text-sm text-[#0E1A3D]/75">Comienza con tu cupo aprobado y planes claros desde el primer día.</p></div>
+        <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25"><div class="text-sm font-bold text-[#1F4BFF] mb-2">Nivel 2</div><h3 class="text-xl font-bold mb-2">Constante</h3><p class="text-sm text-[#0E1A3D]/75">Construye historial pagando tus cuotas a tiempo.</p></div>
+        <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25"><div class="text-sm font-bold text-[#1F4BFF] mb-2">Nivel 3</div><h3 class="text-xl font-bold mb-2">10 cuotas o $400</h3><p class="text-sm text-[#0E1A3D]/75">Alcanza el nivel por cuotas pagadas o monto acumulado.</p></div>
+        <div class="rounded-3xl bg-[#0E1A3D] p-6 border border-[#FF6A3D]/40 text-[#EDF2FF]"><div class="text-sm font-bold text-[#FF6A3D] mb-2">Nivel 4</div><h3 class="text-xl font-bold mb-2 text-white">20 cuotas o $800</h3><p class="text-sm text-[#DCE6FF]">Habilita plazo de 18 meses en el simulador y compras elegibles.</p></div>
+        <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25"><div class="text-sm font-bold text-[#1F4BFF] mb-2">Nivel 5</div><h3 class="text-xl font-bold mb-2">40 cuotas o $2.000</h3><p class="text-sm text-[#0E1A3D]/75">Mayor historial y confianza para seguir creciendo.</p></div>
+        <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25"><div class="text-sm font-bold text-[#1F4BFF] mb-2">Nivel 6</div><h3 class="text-xl font-bold mb-2">80 cuotas o $4.000</h3><p class="text-sm text-[#0E1A3D]/75">El máximo nivel por constancia y pagos a tiempo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" class="section bg-white text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-12"><p class="text-[#1F4BFF] font-semibold mb-2">Beneficios</p><h2 class="text-h3 md:text-h2 text-[#0E1A3D] mb-4">Para usuarios y tiendas aliadas</h2><p class="text-[#0E1A3D]/75">Kompra+ crea una experiencia clara para quien compra y un canal simple para quien vende.</p></div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-[#EDF2FF] p-8 border border-[#7FA2FF]/25">
+          <h3 class="text-2xl font-bold mb-5 text-[#0E1A3D]">Para el usuario</h3>
+          <ul class="space-y-3 text-[#0E1A3D]/80">
+            <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">•</span>Compra sin tarjeta solo con cédula.</li>
+            <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">•</span>Plan completo antes de aceptar.</li>
+            <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">•</span>Pago en dólares o bolívares desde el teléfono.</li>
+            <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">•</span>Recordatorios antes de cada vencimiento.</li>
+            <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">•</span>Más plazo al pagar a tiempo.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl bg-[#0E1A3D] p-8 border border-[#7FA2FF]/20 text-[#EDF2FF]">
+          <h3 class="text-2xl font-bold mb-5 text-white">Para la tienda aliada</h3>
+          <ul class="space-y-3 text-[#DCE6FF]">
+            <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">•</span>Canal de venta a crédito sin montar su propia app.</li>
+            <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">•</span>Visibilidad en listado y mapa.</li>
+            <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">•</span>Pagos directos a su cuenta bancaria.</li>
+            <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">•</span>Clientes con cupo aprobado.</li>
+            <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">•</span>Pedidos registrados y aceptados en la app.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="rounded-2xl p-5 bg-[#1F4BFF]/10 text-[#0E1A3D] font-semibold text-center">Transparencia</div>
+        <div class="rounded-2xl p-5 bg-[#7FA2FF]/15 text-[#0E1A3D] font-semibold text-center">Simplicidad</div>
+        <div class="rounded-2xl p-5 bg-[#0E1A3D] text-white font-semibold text-center">Confianza</div>
+        <div class="rounded-2xl p-5 bg-[#FF6A3D]/15 text-[#0E1A3D] font-semibold text-center">Progreso</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section bg-[#0E1A3D] text-[#EDF2FF]">
+    <div class="container grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <p class="text-[#7FA2FF] font-semibold mb-2">Cierre</p>
+        <h2 class="text-h3 md:text-h2 text-white mb-4">Empieza a comprar con claridad</h2>
+        <p class="text-[#DCE6FF] mb-6">Kompra+ te acompaña desde el registro hasta el último pago. Si eres tienda aliada, también puedes unirte al ecosistema.</p>
+        <div class="rounded-2xl border-l-4 border-[#FF6A3D] bg-[#15244D] p-5 text-sm text-[#EDF2FF] mb-6">{disclaimer}</div>
+        <div class="space-y-3 text-sm text-[#DCE6FF]">
+          <p><span class="text-[#7FA2FF] font-semibold">Correo:</span> {config.params.footer_email}</p>
+          <p><span class="text-[#7FA2FF] font-semibold">Teléfono:</span> {config.params.footer_phone}</p>
+          <p><span class="text-[#7FA2FF] font-semibold">Modelo:</span> Kompra+ conecta, la tienda acredita.</p>
+        </div>
+      </div>
+      <div class="rounded-3xl bg-[#EDF2FF] text-[#0E1A3D] p-6 md:p-8 border border-[#7FA2FF]/25">
+        <h3 class="text-2xl font-bold mb-2">Contáctanos</h3>
+        <p class="text-sm text-[#0E1A3D]/70 mb-6">Déjanos tus datos y te contactamos para descargar la app o ser tienda aliada.</p>
+        <form id="landing-contact-form" class="space-y-4">
+          <input name="name" required placeholder="Nombre completo" class="w-full rounded-xl border border-[#7FA2FF]/35 bg-white px-4 py-3 outline-none focus:border-[#1F4BFF]" />
+          <input name="email" type="email" required placeholder="Correo electrónico" class="w-full rounded-xl border border-[#7FA2FF]/35 bg-white px-4 py-3 outline-none focus:border-[#1F4BFF]" />
+          <input name="phone" placeholder="Teléfono" class="w-full rounded-xl border border-[#7FA2FF]/35 bg-white px-4 py-3 outline-none focus:border-[#1F4BFF]" />
+          <select name="type" class="w-full rounded-xl border border-[#7FA2FF]/35 bg-white px-4 py-3 outline-none focus:border-[#1F4BFF]">
+            <option value="usuario">Quiero comprar con Kompra+</option>
+            <option value="tienda">Quiero ser tienda aliada</option>
+          </select>
+          <textarea name="message" required rows="4" placeholder="Cuéntanos cómo podemos ayudarte" class="w-full rounded-xl border border-[#7FA2FF]/35 bg-white px-4 py-3 outline-none focus:border-[#1F4BFF]"></textarea>
+          <button type="submit" class="btn btn-primary w-full">Enviar</button>
+          <p id="form-status" class="text-sm text-[#0E1A3D]/70"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('landing-contact-form');
+      const status = document.getElementById('form-status');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          status.textContent = 'Enviando...';
+          const fd = new FormData(form);
+          const payload = {
+            name: fd.get('name'),
+            email: fd.get('email'),
+            phone: fd.get('phone'),
+            type: fd.get('type'),
+            message: fd.get('message')
+          };
+          try {
+            const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            status.textContent = res.ok ? '¡Gracias! Te contactaremos pronto.' : 'No se pudo enviar. Intenta de nuevo.';
+            if (res.ok) form.reset();
+          } catch { status.textContent = 'No se pudo enviar. Intenta de nuevo.'; }
+        });
+      }
+
+      const monto = document.getElementById('sim-monto');
+      const plazo = document.getElementById('sim-plazo');
+      const fmt = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const calc = () => {
+        if (!monto || !plazo) return;
+        const m = Number(monto.value);
+        const p = Number(plazo.value);
+        const inicial = m * 0.20;
+        const financiado = m - inicial;
+        const costo = financiado * (p >= 18 ? 0.12 : p >= 12 ? 0.09 : p >= 6 ? 0.06 : 0.03);
+        const total = financiado + costo;
+        const cuota = total / p;
+        const set = (id, val) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const txt = '$' + fmt(val);
+          el.textContent = fmt(val);
+          const wrap = el.closest('[title]') || el.parentElement;
+          if (wrap) wrap.setAttribute('title', txt);
+        };
+        document.getElementById('sim-monto-val').textContent = Number(m).toLocaleString('en-US');
+        set('sim-inicial', inicial);
+        set('sim-costo', costo);
+        set('sim-financiado', financiado);
+        set('sim-total', total);
+        set('sim-cuota', cuota);
+      };
+      monto?.addEventListener('input', calc); plazo?.addEventListener('change', calc); calc();
+    })();
+  </script>
+</Base>

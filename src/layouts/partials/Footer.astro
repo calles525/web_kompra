@@ -1,0 +1,22 @@
+---
+import config from "@/config/config.json";
+import menu from "@/config/menu.json";
+import { markdownify } from "@/lib/utils/textConverter";
+const { footer_primary, footer_resource, footer_legal } = menu;
+---
+<footer class="relative z-10 bg-[#09122B] text-[#EDF2FF] pt-16 pb-8 border-t border-[#7FA2FF]/20">
+  <div class="container grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <a href="#inicio" class="inline-flex items-center gap-1.5 mb-4 text-2xl">
+        <span class="font-bold text-white leading-none">Kompra</span>
+        <img src="/images/logo kompra.svg" alt="" width="24" height="24" class="h-[1em] w-[1em] shrink-0" loading="lazy" decoding="async" />
+      </a>
+      <p class="text-sm text-[#DCE6FF] mb-4">{config.params.footer_tagline}</p>
+      <p class="text-sm border-l-2 border-[#FF6A3D] pl-3 text-[#9FB2D9]">{config.params.model_disclaimer}</p>
+    </div>
+    <div><h3 class="font-semibold mb-3 text-white">Secciones</h3><ul class="space-y-2 text-sm">{footer_primary.map((i:any)=><li><a class="text-[#DCE6FF] hover:text-white" href={i.url}>{i.name}</a></li>)}</ul></div>
+    <div><h3 class="font-semibold mb-3 text-white">Explora</h3><ul class="space-y-2 text-sm">{footer_resource.map((i:any)=><li><a class="text-[#DCE6FF] hover:text-white" href={i.url}>{i.name}</a></li>)}</ul></div>
+    <div><h3 class="font-semibold mb-3 text-white">Legal</h3><ul class="space-y-2 text-sm">{footer_legal.map((i:any)=><li><a class="text-[#DCE6FF] hover:text-white" href={i.url}>{i.name}</a></li>)}</ul><div class="mt-5 text-sm text-[#DCE6FF]"><a href={`mailto:${config.params.footer_email}`} class="block hover:text-white">{config.params.footer_email}</a><a href={`tel:${config.params.footer_phone}`} class="block hover:text-white mt-1">{config.params.footer_phone}</a></div></div>
+  </div>
+  <div class="container mt-10 pt-6 border-t border-[#7FA2FF]/20 text-sm text-[#9FB2D9]" set:html={markdownify(config.params.copyright)} />
+</footer>

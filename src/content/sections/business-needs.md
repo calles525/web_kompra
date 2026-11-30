@@ -1,0 +1,26 @@
+﻿---
+enable: true
+badge: ""
+title: "Lo que Kompra+ te da para <strong>comprar tranquilo</strong>"
+items:
+  - image: "/images/brands-group-1.png"
+    number: "01"
+    title: "CUPO CLARO"
+    content: "Ve tu cupo disponible a la vista, por ejemplo $12.480,00, y el usado $2.520,00 de $15.000,00. Puedes ocultar montos con el botón de ojo."
+  - image: "/images/brands-group-2.png"
+    number: "02"
+    title: "PLAN COMPLETO"
+    content: "Antes de aceptar ves total, inicial, costo del financiamiento, calendario y cuota mensual. Simula 3, 6, 12 o 18 meses."
+  - image: "/images/brands-group-3.png"
+    number: "03"
+    title: "PAGO FÁCIL"
+    content: "Paga en dólares o bolívares a tasa BCV y registra tu referencia en 2 pasos desde la app."
+  - image: "/images/brands-group-4.png"
+    number: "04"
+    title: "HISTORIAL"
+    content: "Sigue tus cuotas, como “Cuota 7 de 12”, paga en orden o adelanta, y revisa etiquetas “A tiempo” en USD y Bs."
+  - image: "/images/brands-group-5.png"
+    number: "05"
+    title: "PROGRESO"
+    content: "Sube por la escalera de 6 niveles al pagar a tiempo y accede a más plazo, incluyendo 18 meses desde Nivel 4."
+---

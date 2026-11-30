@@ -1,0 +1,29 @@
+{
+  "colors": {
+    "default": {
+      "theme_color": {
+        "primary": "#1F4BFF",
+        "primary_light": "#7FA2FF",
+        "secondary": "#FF6A3D",
+        "body": "#0E1A3D",
+        "border": "#7FA2FF33",
+        "light": "#15244D",
+        "dark": "#09122B"
+      },
+      "text_color": {
+        "text": "#DCE6FF",
+        "text_dark": "#9FB2D9",
+        "text_light": "#EDF2FF"
+      }
+    }
+  },
+  "fonts": {
+    "font_family": {
+      "primary": "Sora:wght@400;600;700",
+      "primary_type": "sans-serif",
+      "secondary": "Sora:wght@400;600;700",
+      "secondary_type": "sans-serif"
+    },
+    "font_size": { "base": "16", "scale": "1.25" }
+  }
+}
