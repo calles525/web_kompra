@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22.20.0"
+  COREPACK_ENABLE_STRICT = "0"
 
 [dev]
   command = "pnpm dev"
