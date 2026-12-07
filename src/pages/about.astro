@@ -5,11 +5,11 @@ import config from "@/config/config.json";
 
 const title = "Nosotros | Kompra+";
 const description =
-  "Kompra+ es el puente entre personas que compran a cuotas y tiendas aliadas que otorgan el crédito. Conoce nuestra misión, modelo y valores.";
+  "Kompra+ es una plataforma de financiamiento inmediato en cuotas sin intereses para salud, hogar, alimentos y movilidad. Conoce quiénes somos, nuestra misión, visión y valores.";
 const playStore =
   "https://play.google.com/store/apps/details?id=com.nexologic.kompramas";
 const disclaimer =
-  "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda.";
+  "Kompra+ ofrece financiamiento en cuotas sin intereses a través de su red de aliados estratégicos.";
 
 const stats = [
   { value: "100%", label: "Plan visible antes de aceptar" },
@@ -17,6 +17,26 @@ const stats = [
   { value: "USD / Bs", label: "Pagos a tasa BCV" },
   { value: "6 niveles", label: "Escalera de progreso" },
 ];
+
+const whoWeAre = [
+  "Somos una plataforma tecnológica de financiamiento inmediato en cuotas sin intereses, creada para acercar a las personas a lo que necesitan hoy —desde compras cotidianas hasta procedimientos médicos y quirúrgicos— sin comprometer su estabilidad financiera.",
+  "Conectamos a los usuarios con una red confiable de comercios, clínicas y especialistas, ofreciendo procesos rápidos, transparentes y adaptados a la realidad de cada persona. Creemos en el respaldo oportuno, en las relaciones comerciales justas y en brindar soluciones que acompañan tanto el día a día como los momentos más importantes de salud y bienestar.",
+];
+
+const sectors = [
+  "Salud",
+  "Línea blanca",
+  "Línea gris",
+  "Línea marrón",
+  "Alimentos",
+  "Transporte",
+];
+
+const mission =
+  "Conectar a los usuarios con proveedores de servicios de salud, línea blanca, gris y marrón, alimentos y transporte mediante soluciones tecnológicas de pago en cuotas sin intereses, garantizando seguridad transaccional, respaldo al usuario y sostenibilidad operativa para la red aliada.";
+
+const vision =
+  "Liderar el mercado nacional de financiamiento en cuotas sin intereses en los sectores de salud, hogar, alimentos y movilidad, sobresaliendo por nuestra solidez operativa, rigor ético y excelencia en la integración entre usuarios y aliados estratégicos.";
 
 const roles = [
   {
@@ -26,13 +46,13 @@ const roles = [
   },
   {
     tag: "Kompra+",
-    title: "Conecta y organiza",
-    text: "Registra la compra, ordena el calendario de cuotas y lleva el historial de pagos.",
+    title: "Financia y organiza",
+    text: "Define el plan en cuotas, ordena el calendario de pagos y lleva el historial de cada compra.",
   },
   {
-    tag: "Tienda aliada",
-    title: "Otorga el crédito",
-    text: "Define las condiciones, recibe los pagos directo en su cuenta y da seguimiento a cada pedido.",
+    tag: "Aliado",
+    title: "Ofrece y recibe",
+    text: "Suma su catálogo, acredita la venta y recibe los pagos de cada plan directo en su cuenta.",
   },
 ];
 
@@ -62,12 +82,12 @@ const roadmap = [
           Sobre Kompra+
         </span>
         <h1 class="text-4xl sm:text-5xl md:text-h2 lg:text-h1 text-white mb-6">
-          Kompra+ conecta, <span class="text-[#7FA2FF]">la tienda acredita.</span>
+          Lo que necesitas hoy, <span class="text-[#7FA2FF]">en cuotas sin intereses.</span>
         </h1>
         <p class="text-lg text-[#DCE6FF]">
-          Somos el puente entre personas y tiendas aliadas: registramos la compra,
-          ordenamos el plan y llevamos el historial. El crédito lo otorga cada
-          tienda aliada y los pagos van directo a su cuenta.
+          Somos una plataforma tecnológica de financiamiento inmediato en cuotas
+          sin intereses. Conectamos personas con comercios, clínicas y especialistas
+          para que accedan hoy a lo que necesitan, con procesos rápidos y transparentes.
         </p>
       </div>
     </div>
@@ -87,23 +107,49 @@ const roadmap = [
     </div>
   </section>
 
+  <!-- QUIÉNES SOMOS -->
+  <section class="section bg-white text-[#0E1A3D]">
+    <div class="container grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-start">
+      <div>
+        <p class="text-[#1F4BFF] font-semibold mb-2">Quiénes somos</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">
+          Tecnología que acerca lo que necesitas hoy
+        </h2>
+        <p class="text-[#0E1A3D]/75 mb-6">
+          Financiamiento en cuotas sin intereses para el día a día y para los
+          momentos más importantes de salud y bienestar.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {sectors.map((s) => (
+            <span class="px-3 py-1.5 rounded-full bg-[#EDF2FF] border border-[#7FA2FF]/30 text-[#0E1A3D] text-sm font-medium">
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div class="space-y-4 text-[#0E1A3D]/80 leading-relaxed">
+        {whoWeAre.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- MISSION -->
   <section class="section bg-[#EDF2FF] text-[#0E1A3D]">
     <div class="container grid lg:grid-cols-2 gap-6">
       <div class="rounded-3xl bg-white p-8 border border-[#7FA2FF]/25">
         <p class="text-[#1F4BFF] font-semibold mb-2">Misión</p>
-        <h2 class="text-2xl font-bold text-[#0E1A3D] mb-4">Hacer simple comprar a cuotas</h2>
+        <h2 class="text-2xl font-bold text-[#0E1A3D] mb-4">Financiar lo esencial, sin intereses</h2>
         <p class="text-[#0E1A3D]/75">
-          Facilitar el acceso a compras a crédito sin tarjeta, con un plan claro y
-          una experiencia digital que conecta a las personas con tiendas de su confianza.
+          {mission}
         </p>
       </div>
       <div class="rounded-3xl bg-[#0E1A3D] p-8 text-[#EDF2FF]">
         <p class="text-[#FF6A3D] font-semibold mb-2">Visión</p>
-        <h2 class="text-2xl font-bold text-white mb-4">Un ecosistema de confianza</h2>
+        <h2 class="text-2xl font-bold text-white mb-4">Liderar el financiamiento en cuotas</h2>
         <p class="text-[#DCE6FF]">
-          Ser el puente que permite a más personas comprar y a más tiendas vender,
-          con reglas transparentes, datos protegidos y relaciones de largo plazo.
+          {vision}
         </p>
       </div>
     </div>
@@ -114,7 +160,7 @@ const roadmap = [
     <div class="container">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <p class="text-[#1F4BFF] font-semibold mb-2">Nuestro modelo</p>
-        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Un puente claro entre personas y tiendas</h2>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Un puente claro entre personas y aliados</h2>
         <p class="text-lg text-[#0E1A3D]/75">Cada actor tiene un rol definido y todo queda registrado.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-6">

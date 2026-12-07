@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import LeadForm from "@/layouts/components/LeadForm.astro";
+import Icon from "@/layouts/components/Icon.astro";
 import config from "@/config/config.json";
 
 const title = "Contacto | Kompra+";
@@ -11,21 +12,21 @@ const disclaimer =
 
 const contactItems = [
   {
-    icon: "✉️",
+    icon: "mail",
     title: "Correo",
     detail: config.params.footer_email,
     href: `mailto:${config.params.footer_email}`,
     cta: "Escribir un correo",
   },
   {
-    icon: "📞",
+    icon: "phone",
     title: "Teléfono",
     detail: config.params.footer_phone,
     href: `tel:${config.params.footer_phone}`,
     cta: "Llamar ahora",
   },
   {
-    icon: "🏪",
+    icon: "store",
     title: "Tiendas aliadas",
     detail: "Suma tu negocio al ecosistema Kompra+",
     href: "/soluciones",
@@ -63,7 +64,9 @@ const contactItems = [
             href={item.href}
             class="group rounded-2xl bg-white p-7 border border-[#7FA2FF]/25 flex items-start gap-5 hover:border-[#1F4BFF]/50 transition-colors"
           >
-            <div class="size-12 rounded-2xl bg-[#EDF2FF] grid place-items-center text-2xl shrink-0">{item.icon}</div>
+            <div class="size-12 rounded-2xl bg-[#1F4BFF]/10 text-[#1F4BFF] grid place-items-center shrink-0">
+              <Icon name={item.icon} class="size-6" />
+            </div>
             <div>
               <h2 class="text-xl font-bold text-[#0E1A3D] mb-1">{item.title}</h2>
               <p class="text-[#0E1A3D]/75 mb-2">{item.detail}</p>

@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import LeadForm from "@/layouts/components/LeadForm.astro";
+import Icon from "@/layouts/components/Icon.astro";
 
 const title = "Soluciones | Kompra+";
 const description =
@@ -12,32 +13,32 @@ const disclaimer =
 
 const userFeatures = [
   {
-    icon: "🪪",
+    icon: "id-card",
     title: "Registro con cédula y selfie",
     text: "Crea tu cuenta sin tarjeta de crédito. Respuesta en minutos y acceso con huella o contraseña.",
   },
   {
-    icon: "📊",
+    icon: "chart",
     title: "Cupo y simulador visibles",
     text: "Consulta tu cupo disponible y simula 3, 6, 12 y hasta 18 meses antes de comprar.",
   },
   {
-    icon: "🧾",
+    icon: "receipt",
     title: "Plan antes de aceptar",
     text: "Ves total, inicial, costo del financiamiento y calendario de cuotas sin letra pequeña.",
   },
   {
-    icon: "💳",
+    icon: "credit-card",
     title: "Pagos en 2 pasos",
     text: "Paga en dólares o bolívares a tasa BCV y registra la referencia directo en la app.",
   },
   {
-    icon: "🔔",
+    icon: "bell",
     title: "Recordatorios y progreso",
     text: "Recibe avisos antes de cada vencimiento y sube de nivel al pagar a tiempo.",
   },
   {
-    icon: "🔐",
+    icon: "lock-keyhole",
     title: "Datos cifrados",
     text: "Tu información viaja cifrada de extremo a extremo y se protege con autenticación.",
   },
@@ -133,7 +134,9 @@ const steps = [
       <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
         {userFeatures.map((f) => (
           <div class="rounded-3xl bg-[#EDF2FF] p-6 border border-[#7FA2FF]/25">
-            <div class="size-12 rounded-2xl bg-white text-2xl grid place-items-center mb-4 border border-[#7FA2FF]/25">{f.icon}</div>
+            <div class="size-12 rounded-2xl bg-white text-[#1F4BFF] grid place-items-center mb-4 border border-[#7FA2FF]/25">
+              <Icon name={f.icon} class="size-6" />
+            </div>
             <h3 class="text-xl font-bold text-[#0E1A3D] mb-2">{f.title}</h3>
             <p class="text-[#0E1A3D]/75">{f.text}</p>
           </div>

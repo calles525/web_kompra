@@ -1,0 +1,675 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icon from "@/layouts/components/Icon.astro";
+
+const title = "Tiendas aliadas | Kompra+";
+const description =
+  "Explora el mapa de tiendas aliadas de Kompra+ en Venezuela, filtra por categoría o ciudad y encuentra dónde comprar a cuotas sin intereses.";
+const playStore =
+  "https://play.google.com/store/apps/details?id=com.nexologic.kompramas";
+const disclaimer =
+  "Mapa referencial: las ubicaciones son aproximadas y sirven de orientación. Kompra+ te conecta con tiendas aliadas; el crédito lo otorga cada tienda.";
+
+const stores = [
+  {
+    id: "rueda-motos",
+    name: "Rueda Motos",
+    badge: "RM",
+    category: "Motos",
+    city: "Caracas",
+    state: "Distrito Capital",
+    lat: 10.4806,
+    lng: -66.9036,
+    plans: "3, 6 y 12 cuotas",
+  },
+  {
+    id: "casa-nube",
+    name: "Casa Nube",
+    badge: "CN",
+    category: "Hogar",
+    city: "Maracaibo",
+    state: "Zulia",
+    lat: 10.6545,
+    lng: -71.63,
+    plans: "3 a 18 cuotas",
+  },
+  {
+    id: "orbe",
+    name: "Orbe",
+    badge: "OR",
+    category: "Tecnología",
+    city: "Valencia",
+    state: "Carabobo",
+    lat: 10.162,
+    lng: -68.0077,
+    plans: "3, 6 y 12 cuotas",
+  },
+  {
+    id: "trama",
+    name: "Trama",
+    badge: "TR",
+    category: "Moda",
+    city: "Barquisimeto",
+    state: "Lara",
+    lat: 10.0647,
+    lng: -69.357,
+    plans: "3 y 6 cuotas",
+  },
+  {
+    id: "voltia",
+    name: "Voltia",
+    badge: "VO",
+    category: "Tecnología",
+    city: "Maracay",
+    state: "Aragua",
+    lat: 10.2469,
+    lng: -67.5958,
+    plans: "3 a 12 cuotas",
+  },
+  {
+    id: "electro-max",
+    name: "Electro Max",
+    badge: "EM",
+    category: "Electrónica",
+    city: "Ciudad Guayana",
+    state: "Bolívar",
+    lat: 8.3512,
+    lng: -62.641,
+    plans: "6, 12 y 18 cuotas",
+  },
+  {
+    id: "tienda-sol",
+    name: "Tienda Sol",
+    badge: "TS",
+    category: "Alimentos",
+    city: "Mérida",
+    state: "Mérida",
+    lat: 8.5897,
+    lng: -71.1561,
+    plans: "3 y 6 cuotas",
+  },
+  {
+    id: "clinica-vita",
+    name: "Clínica Vita",
+    badge: "CV",
+    category: "Salud",
+    city: "San Cristóbal",
+    state: "Táchira",
+    lat: 7.7669,
+    lng: -72.225,
+    plans: "3 a 18 cuotas",
+  },
+  {
+    id: "muebles-andinos",
+    name: "Muebles Andinos",
+    badge: "MA",
+    category: "Hogar",
+    city: "Puerto La Cruz",
+    state: "Anzoátegui",
+    lat: 10.2138,
+    lng: -64.6329,
+    plans: "6 y 12 cuotas",
+  },
+  {
+    id: "farmaplus",
+    name: "FarmaPlus",
+    badge: "FP",
+    category: "Salud",
+    city: "Cumaná",
+    state: "Sucre",
+    lat: 10.4541,
+    lng: -64.1743,
+    plans: "3 y 6 cuotas",
+  },
+  {
+    id: "autopartes-llanos",
+    name: "AutoPartes Llanos",
+    badge: "AL",
+    category: "Movilidad",
+    city: "Barinas",
+    state: "Barinas",
+    lat: 8.615,
+    lng: -70.201,
+    plans: "3, 6 y 12 cuotas",
+  },
+  {
+    id: "tecnofal",
+    name: "TecnoFal",
+    badge: "TF",
+    category: "Tecnología",
+    city: "Punto Fijo",
+    state: "Falcón",
+    lat: 11.6915,
+    lng: -70.1995,
+    plans: "3 a 12 cuotas",
+  },
+  {
+    id: "estilo-miranda",
+    name: "Estilo Miranda",
+    badge: "ES",
+    category: "Moda",
+    city: "Los Teques",
+    state: "Miranda",
+    lat: 10.3444,
+    lng: -67.0414,
+    plans: "3 y 6 cuotas",
+  },
+];
+
+const categories = ["Todos", ...Array.from(new Set(stores.map((s) => s.category)))];
+const statesCount = new Set(stores.map((s) => s.state)).size;
+---
+
+<Base title={title} meta_title={title} description={description}>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </Fragment>
+
+  <!-- HERO -->
+  <section class="section-ph relative overflow-hidden">
+    <div class="absolute inset-0 -z-20 bg-gradient-to-b from-[#0E1A3D] via-[#12214A] to-[#0E1A3D]"></div>
+    <div class="absolute top-10 -right-20 size-96 rounded-full bg-[#1F4BFF]/25 blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 -left-20 size-96 rounded-full bg-[#FF6A3D]/15 blur-3xl -z-10"></div>
+    <div class="container">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDF2FF]/10 border border-[#7FA2FF]/30 text-[#EDF2FF] text-sm mb-6">
+          <Icon name="map-pin" class="size-4 text-[#7FA2FF]" />
+          Red de tiendas aliadas
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-h2 lg:text-h1 text-white mb-6">
+          Compra a cuotas en tiendas de <span class="text-[#7FA2FF]">toda Venezuela</span>
+        </h1>
+        <p class="text-lg text-[#DCE6FF] mb-8">
+          Explora el mapa, ubica tu tienda aliada más cercana y descubre los planes
+          disponibles. Filtra por categoría o ciudad y encuentra dónde comprar hoy.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href={playStore} target="_blank" rel="noopener noreferrer" class="btn btn-primary inline-flex">
+            Descargar app
+          </a>
+          <a href="/contact" class="btn btn-outline inline-flex">Suma tu tienda</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-white">
+    <div class="container py-10">
+      <div class="grid grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-[#EDF2FF] p-5 text-center border border-[#7FA2FF]/25">
+          <div class="text-3xl font-bold text-[#1F4BFF]">{stores.length}</div>
+          <p class="text-xs sm:text-sm text-[#0E1A3D]/70 mt-1">Tiendas aliadas</p>
+        </div>
+        <div class="rounded-2xl bg-[#EDF2FF] p-5 text-center border border-[#7FA2FF]/25">
+          <div class="text-3xl font-bold text-[#1F4BFF]">{statesCount}</div>
+          <p class="text-xs sm:text-sm text-[#0E1A3D]/70 mt-1">Estados</p>
+        </div>
+        <div class="rounded-2xl bg-[#EDF2FF] p-5 text-center border border-[#7FA2FF]/25">
+          <div class="text-3xl font-bold text-[#1F4BFF]">18</div>
+          <p class="text-xs sm:text-sm text-[#0E1A3D]/70 mt-1">Cuotas máximo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP + LIST -->
+  <section class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Encuentra tu tienda</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">
+          Mapa y listado de tiendas aliadas
+        </h2>
+        <p class="text-base sm:text-lg text-[#0E1A3D]/75">
+          Usa el buscador para filtrar por nombre, ciudad o categoría. El mapa se
+          actualiza automáticamente con tus resultados.
+        </p>
+      </div>
+
+      <!-- Map card -->
+      <div class="rounded-3xl bg-white border border-[#7FA2FF]/30 shadow-xl overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-[#7FA2FF]/20">
+          <div class="flex items-center gap-2 text-sm font-semibold text-[#0E1A3D]">
+            <span class="size-2.5 rounded-full bg-[#1F4BFF]"></span>
+            Tiendas en el mapa
+          </div>
+          <button
+            type="button"
+            id="map-reset"
+            class="text-sm font-semibold text-[#1F4BFF] hover:underline"
+          >
+            Ver todo el país
+          </button>
+        </div>
+        <div id="stores-map" class="h-[380px] sm:h-[460px] lg:h-[540px] w-full"></div>
+        <div class="px-5 py-3 text-xs text-[#0E1A3D]/50 border-t border-[#7FA2FF]/20">
+          {disclaimer}
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="mt-8 rounded-3xl bg-white border border-[#7FA2FF]/30 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-[#0E1A3D]">Listado de tiendas</h2>
+            <p id="stores-count" class="text-sm text-[#0E1A3D]/60 mt-0.5">
+              {stores.length} tiendas aliadas en {statesCount} estados
+            </p>
+          </div>
+          <div class="relative w-full lg:w-80">
+            <Icon
+              name="search"
+              class="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-[#0E1A3D]/40"
+            />
+            <input
+              id="stores-search"
+              type="search"
+              placeholder="Buscar tienda, ciudad o categoría"
+              aria-label="Buscar tiendas aliadas"
+              class="w-full rounded-xl border border-[#7FA2FF]/40 bg-white pl-11 pr-4 py-3 text-[#0E1A3D] placeholder:text-[#0E1A3D]/45 outline-none focus:border-[#1F4BFF] focus:ring-2 focus:ring-[#1F4BFF]/20 transition-colors"
+            />
+          </div>
+        </div>
+        <div id="stores-cats" class="flex flex-wrap gap-2 mt-4">
+          {categories.map((c) => (
+            <button
+              type="button"
+              data-cat={c === "Todos" ? "all" : c}
+              class:list={[
+                "px-3 py-1.5 rounded-full border text-sm font-medium transition-colors",
+                c === "Todos"
+                  ? "is-active"
+                  : "border-[#7FA2FF]/30 bg-white text-[#0E1A3D]/70 hover:border-[#1F4BFF]/40",
+              ]}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Desktop table -->
+      <div class="hidden md:block mt-5 rounded-3xl bg-white border border-[#7FA2FF]/30 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="bg-[#EDF2FF] text-[#0E1A3D]/60 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-5 py-4 font-semibold">Tienda</th>
+                <th class="px-5 py-4 font-semibold">Categoría</th>
+                <th class="px-5 py-4 font-semibold">Ubicación</th>
+                <th class="px-5 py-4 font-semibold">Planes</th>
+                <th class="px-5 py-4 font-semibold text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stores.map((s) => (
+                <tr
+                  data-store-item
+                  data-id={s.id}
+                  data-name={s.name}
+                  data-city={`${s.city} ${s.state}`}
+                  data-category={s.category}
+                  class="border-t border-[#7FA2FF]/20 hover:bg-[#EDF2FF]/50 transition-colors"
+                >
+                  <td class="px-5 py-4">
+                    <div class="flex items-center gap-3">
+                      <span class="size-10 rounded-xl bg-[#1F4BFF]/10 text-[#1F4BFF] grid place-items-center text-sm font-bold shrink-0">
+                        {s.badge}
+                      </span>
+                      <span class="font-semibold text-[#0E1A3D]">{s.name}</span>
+                    </div>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex px-2.5 py-1 rounded-full bg-[#EDF2FF] text-[#1F4BFF] text-xs font-semibold">
+                      {s.category}
+                    </span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="font-medium text-[#0E1A3D]">{s.city}</span>
+                    <br />
+                    <span class="text-xs text-[#0E1A3D]/50">{s.state}</span>
+                  </td>
+                  <td class="px-5 py-4 text-[#0E1A3D]/70">{s.plans}</td>
+                  <td class="px-5 py-4 text-right">
+                    <button
+                      type="button"
+                      data-focus={s.id}
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F4BFF] hover:underline"
+                    >
+                      <Icon name="map-pin" class="size-4" />
+                      Ver en mapa
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile cards -->
+      <div class="md:hidden mt-5 space-y-3">
+        {stores.map((s) => (
+          <div
+            data-store-item
+            data-id={s.id}
+            data-name={s.name}
+            data-city={`${s.city} ${s.state}`}
+            data-category={s.category}
+            class="rounded-2xl bg-white border border-[#7FA2FF]/25 p-4"
+          >
+            <div class="flex items-start gap-3">
+              <span class="size-10 rounded-xl bg-[#1F4BFF]/10 text-[#1F4BFF] grid place-items-center text-sm font-bold shrink-0">
+                {s.badge}
+              </span>
+              <div class="min-w-0">
+                <p class="font-semibold text-[#0E1A3D]">{s.name}</p>
+                <p class="text-xs text-[#0E1A3D]/55 mt-0.5">
+                  {s.city}, {s.state}
+                </p>
+              </div>
+              <span class="ml-auto shrink-0 inline-flex px-2.5 py-1 rounded-full bg-[#EDF2FF] text-[#1F4BFF] text-[11px] font-semibold">
+                {s.category}
+              </span>
+            </div>
+            <p class="text-xs text-[#0E1A3D]/70 mt-3">{s.plans}</p>
+            <button
+              type="button"
+              data-focus={s.id}
+              class="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#7FA2FF]/40 py-2 text-sm font-semibold text-[#1F4BFF] hover:border-[#1F4BFF]/50 transition-colors"
+            >
+              <Icon name="map-pin" class="size-4" />
+              Ver en mapa
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div
+        id="stores-empty"
+        hidden
+        class="mt-5 rounded-2xl bg-white border border-[#7FA2FF]/30 p-10 text-center"
+      >
+        <p class="font-semibold text-[#0E1A3D]">No encontramos tiendas con esos filtros</p>
+        <p class="text-sm text-[#0E1A3D]/60 mt-1">
+          Prueba con otra búsqueda o cambia la categoría.
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-10 rounded-3xl bg-[#0E1A3D] p-7 sm:p-9 text-[#EDF2FF] grid lg:grid-cols-[1.4fr_1fr] gap-6 items-center">
+        <div>
+          <p class="text-[#FF6A3D] font-semibold mb-2">¿Tienes un comercio?</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Suma tu tienda al mapa de aliados
+          </h2>
+          <p class="text-[#DCE6FF]">
+            Ofrece compras a cuotas sin construir tu propia app, aparece en el
+            listado y recibe los pagos directo en tu cuenta.
+          </p>
+        </div>
+        <div class="flex lg:justify-end">
+          <a href="/contact" class="btn btn-primary inline-flex items-center gap-2">
+            Quiero ser tienda aliada
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaflet styles for dynamic elements -->
+  <style is:inline>
+    .kompra-pin {
+      background: transparent;
+      border: 0;
+    }
+    .kompra-pin__icon {
+      display: block;
+      width: 32px;
+      height: 40px;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 6px 10px rgba(14, 26, 61, 0.35));
+      transition: transform 0.15s ease;
+    }
+    .kompra-pin__icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .kompra-pin__body {
+      transition: fill 0.15s ease;
+    }
+    .kompra-pin:hover .kompra-pin__icon {
+      transform: scale(1.12);
+    }
+    .kompra-pin:hover .kompra-pin__body {
+      fill: #ff6a3d;
+    }
+    .leaflet-container {
+      font-family: Sora, sans-serif;
+      background: #dde6ff;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(14, 26, 61, 0.25);
+    }
+    .leaflet-popup-content {
+      margin: 14px 16px;
+    }
+    .kp-pop {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 150px;
+    }
+    .kp-pop strong {
+      font-size: 14px;
+      color: #0e1a3d;
+    }
+    .kp-pop span {
+      font-size: 12px;
+      color: #0e1a3d;
+      opacity: 0.7;
+    }
+    .kp-pop em {
+      font-size: 11px;
+      font-style: normal;
+      color: #1f4bff;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    #stores-cats [data-cat].is-active {
+      background: #1f4bff;
+      border-color: #1f4bff;
+      color: #fff;
+    }
+  </style>
+
+  <!-- Leaflet + map logic -->
+  <script
+    is:inline
+    src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+  ></script>
+  <script is:inline define:vars={{ stores, statesCount }}>
+    (() => {
+      const mapEl = document.getElementById("stores-map");
+      if (!mapEl || !window.L) return;
+
+      const L = window.L;
+      const VE_CENTER = [6.4238, -66.5897];
+      const VE_ZOOM = 6;
+
+      const map = L.map(mapEl, { scrollWheelZoom: false }).setView(
+        VE_CENTER,
+        VE_ZOOM
+      );
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      }).addTo(map);
+
+      const pinIcon = L.divIcon({
+        className: "kompra-pin",
+        html: '<span class="kompra-pin__icon"><svg viewBox="0 0 32 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="kompra-pin__body" d="M16 1.5C8.82 1.5 3 7.32 3 14.5c0 9.02 10.06 20.39 12.36 22.9a.86.86 0 0 0 1.28 0C18.94 34.89 29 23.52 29 14.5 29 7.32 23.18 1.5 16 1.5Z" fill="#1F4BFF" stroke="#FFFFFF" stroke-width="2.5" /><circle cx="16" cy="14.5" r="5" fill="#FFFFFF" /></svg></span>',
+        iconSize: [32, 40],
+        iconAnchor: [16, 40],
+        popupAnchor: [0, -34],
+      });
+
+      const markers = {};
+      const markerLayer = L.layerGroup().addTo(map);
+
+      stores.forEach((s) => {
+        const marker = L.marker([s.lat, s.lng], {
+          icon: pinIcon,
+          title: s.name,
+        });
+        marker.bindPopup(
+          '<div class="kp-pop"><strong>' +
+            s.name +
+            "</strong><span>" +
+            s.category +
+            " · " +
+            s.city +
+            ", " +
+            s.state +
+            "</span><em>" +
+            s.plans +
+            "</em></div>"
+        );
+        marker.bindTooltip(s.name, { direction: "top", offset: [0, -10] });
+        markers[s.id] = marker;
+      });
+
+      const searchEl = document.getElementById("stores-search");
+      const countEl = document.getElementById("stores-count");
+      const emptyEl = document.getElementById("stores-empty");
+      const catWrap = document.getElementById("stores-cats");
+      const resetBtn = document.getElementById("map-reset");
+      const total = stores.length;
+      let activeCategory = "all";
+
+      const matchStore = (s, q) => {
+        const okCat =
+          activeCategory === "all" || s.category === activeCategory;
+        const hay = (
+          s.name +
+          " " +
+          s.city +
+          " " +
+          s.state +
+          " " +
+          s.category
+        ).toLowerCase();
+        const okQ = !q || hay.indexOf(q) !== -1;
+        return okCat && okQ;
+      };
+
+      const setActiveChip = () => {
+        if (!catWrap) return;
+        catWrap.querySelectorAll("[data-cat]").forEach((b) => {
+          b.classList.toggle(
+            "is-active",
+            b.getAttribute("data-cat") === activeCategory
+          );
+        });
+      };
+
+      const applyFilters = () => {
+        const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+        let visible = 0;
+
+        document.querySelectorAll("[data-store-item]").forEach((el) => {
+          const okCat =
+            activeCategory === "all" ||
+            el.getAttribute("data-category") === activeCategory;
+          const hay = (
+            el.getAttribute("data-name") +
+            " " +
+            el.getAttribute("data-city") +
+            " " +
+            el.getAttribute("data-category")
+          ).toLowerCase();
+          const okQ = !q || hay.indexOf(q) !== -1;
+          const ok = okCat && okQ;
+          el.style.display = ok ? "" : "none";
+          if (ok) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent =
+            visible === total
+              ? total + " tiendas aliadas en " + statesCount + " estados"
+              : "Mostrando " + visible + " de " + total + " tiendas";
+        }
+        if (emptyEl) emptyEl.hidden = visible !== 0;
+
+        markerLayer.clearLayers();
+        const points = [];
+        stores.forEach((s) => {
+          if (matchStore(s, q)) {
+            markerLayer.addLayer(markers[s.id]);
+            points.push([s.lat, s.lng]);
+          }
+        });
+
+        if (points.length) {
+          map.fitBounds(points, { padding: [40, 40], maxZoom: 9 });
+        } else {
+          map.setView(VE_CENTER, VE_ZOOM);
+        }
+      };
+
+      if (catWrap) {
+        catWrap.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-cat]");
+          if (!btn) return;
+          activeCategory = btn.getAttribute("data-cat");
+          setActiveChip();
+          applyFilters();
+        });
+      }
+
+      if (searchEl) searchEl.addEventListener("input", applyFilters);
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          activeCategory = "all";
+          if (searchEl) searchEl.value = "";
+          setActiveChip();
+          map.setView(VE_CENTER, VE_ZOOM);
+          applyFilters();
+        });
+      }
+
+      const focusStore = (id) => {
+        const s = stores.find((x) => x.id === id);
+        if (!s) return;
+        activeCategory = "all";
+        if (searchEl) searchEl.value = "";
+        setActiveChip();
+        applyFilters();
+        map.setView([s.lat, s.lng], 10, { animate: true });
+        const marker = markers[s.id];
+        if (marker) setTimeout(() => marker.openPopup(), 260);
+        mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+
+      document.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-focus]");
+        if (!btn) return;
+        focusStore(btn.getAttribute("data-focus"));
+      });
+
+      applyFilters();
+    })();
+  </script>
+</Base>

@@ -1,6 +1,7 @@
 ﻿---
 import Base from "@/layouts/Base.astro";
 import LeadForm from "@/layouts/components/LeadForm.astro";
+import Icon from "@/layouts/components/Icon.astro";
 import config from "@/config/config.json";
 
 const title = "Kompra+ | Compra hoy, paga en cuotas";
@@ -95,17 +96,17 @@ const levels = [
 
 const pillars = [
   {
-    icon: "✓",
+    icon: "receipt",
     title: "Transparencia total",
     text: "El plan se muestra antes de aceptar: total, inicial y calendario. Sin cargos ocultos.",
   },
   {
-    icon: "🔒",
+    icon: "shield-check",
     title: "Datos protegidos",
     text: "Cifrado de extremo a extremo y acceso con huella o contraseña visible como alternativa.",
   },
   {
-    icon: "⚖️",
+    icon: "scale",
     title: "Modelo claro",
     text: "Kompra+ conecta y organiza. La tienda aliada otorga el crédito y recibe los pagos.",
   },
@@ -237,9 +238,14 @@ const faqs = [
             Compra en cuotas en tiendas que ya conoces
           </h2>
         </div>
-        <a href="/contact" class="text-sm font-semibold text-[#1F4BFF] hover:underline shrink-0">
-          Suma tu tienda →
-        </a>
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/tiendas" class="text-sm font-semibold text-[#1F4BFF] hover:underline">
+            Ver todas las tiendas →
+          </a>
+          <a href="/contact" class="text-sm font-semibold text-[#0E1A3D]/55 hover:text-[#1F4BFF] hover:underline">
+            Suma tu tienda
+          </a>
+        </div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -533,7 +539,9 @@ const faqs = [
       <div class="grid md:grid-cols-3 gap-6">
         {pillars.map((p) => (
           <div class="rounded-3xl bg-[#EDF2FF] p-7 border border-[#7FA2FF]/25">
-            <div class="size-12 rounded-2xl bg-[#1F4BFF]/15 text-[#1F4BFF] grid place-items-center mb-4 text-xl font-bold">{p.icon}</div>
+            <div class="size-12 rounded-2xl bg-[#1F4BFF]/15 text-[#1F4BFF] grid place-items-center mb-4">
+              <Icon name={p.icon} class="size-6" />
+            </div>
             <h3 class="text-h5 text-[#0E1A3D] mb-3">{p.title}</h3>
             <p class="text-[#0E1A3D]/75">{p.text}</p>
           </div>

@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import LeadForm from "@/layouts/components/LeadForm.astro";
+import Icon from "@/layouts/components/Icon.astro";
 
 const title = "Precios | Kompra+";
 const description =
@@ -90,7 +91,7 @@ const faqs = [
           </div>
           <ul class="space-y-3 text-[#0E1A3D]/80 mb-8">
             {userFeatures.map((f) => (
-              <li class="flex gap-3"><span class="text-[#1F4BFF] font-bold">✓</span>{f}</li>
+              <li class="flex gap-3"><Icon name="check" class="size-4 shrink-0 mt-0.5 text-[#1F4BFF]" />{f}</li>
             ))}
           </ul>
           <a href={playStore} target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full text-center mt-auto">Descargar app</a>
@@ -109,7 +110,7 @@ const faqs = [
           </div>
           <ul class="space-y-3 text-[#DCE6FF] mb-8">
             {merchantFeatures.map((f) => (
-              <li class="flex gap-3"><span class="text-[#FF6A3D] font-bold">✓</span>{f}</li>
+              <li class="flex gap-3"><Icon name="check" class="size-4 shrink-0 mt-0.5 text-[#FF6A3D]" />{f}</li>
             ))}
           </ul>
           <a href="/contact" class="btn btn-primary w-full text-center mt-auto">Quiero ser tienda aliada</a>

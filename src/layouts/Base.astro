@@ -212,6 +212,8 @@ const { title, meta_title, description, image, noindex, canonical } =
 
     <!-- Animations (Modules are deferred automatically by browsers) -->
     <script is:inline type="module" src="/scripts/animations.js"></script>
+
+    <slot name="head" />
   </head>
   <body>
     <!-- Page loader -->

@@ -1,6 +1,7 @@
 {
   "main": [
     { "name": "Soluciones", "url": "/soluciones" },
+    { "name": "Tiendas", "url": "/tiendas" },
     { "name": "Cómo funciona", "url": "/#como-funciona" },
     { "name": "Precios", "url": "/pricing" },
     { "name": "Nosotros", "url": "/about" },
@@ -12,12 +13,13 @@
   "footer_primary": [
     { "name": "Inicio", "url": "/" },
     { "name": "Soluciones", "url": "/soluciones" },
+    { "name": "Tiendas", "url": "/tiendas" },
     { "name": "Precios", "url": "/pricing" },
     { "name": "Nosotros", "url": "/about" }
   ],
   "footer_resource": [
     { "name": "Cómo funciona", "url": "/#como-funciona" },
-    { "name": "Tiendas aliadas", "url": "/soluciones" },
+    { "name": "Tiendas aliadas", "url": "/tiendas" },
     { "name": "Contacto", "url": "/contact" },
     {
       "name": "Descargar app",
