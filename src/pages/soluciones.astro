@@ -1,0 +1,204 @@
+---
+import Base from "@/layouts/Base.astro";
+import LeadForm from "@/layouts/components/LeadForm.astro";
+
+const title = "Soluciones | Kompra+";
+const description =
+  "Soluciones de Kompra+ para personas que compran a cuotas y para tiendas que quieren vender a crédito sin crear su propia app.";
+const playStore =
+  "https://play.google.com/store/apps/details?id=com.nexologic.kompramas";
+const disclaimer =
+  "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda.";
+
+const userFeatures = [
+  {
+    icon: "🪪",
+    title: "Registro con cédula y selfie",
+    text: "Crea tu cuenta sin tarjeta de crédito. Respuesta en minutos y acceso con huella o contraseña.",
+  },
+  {
+    icon: "📊",
+    title: "Cupo y simulador visibles",
+    text: "Consulta tu cupo disponible y simula 3, 6, 12 y hasta 18 meses antes de comprar.",
+  },
+  {
+    icon: "🧾",
+    title: "Plan antes de aceptar",
+    text: "Ves total, inicial, costo del financiamiento y calendario de cuotas sin letra pequeña.",
+  },
+  {
+    icon: "💳",
+    title: "Pagos en 2 pasos",
+    text: "Paga en dólares o bolívares a tasa BCV y registra la referencia directo en la app.",
+  },
+  {
+    icon: "🔔",
+    title: "Recordatorios y progreso",
+    text: "Recibe avisos antes de cada vencimiento y sube de nivel al pagar a tiempo.",
+  },
+  {
+    icon: "🔐",
+    title: "Datos cifrados",
+    text: "Tu información viaja cifrada de extremo a extremo y se protege con autenticación.",
+  },
+];
+
+const merchantFeatures = [
+  {
+    title: "Canal de venta a cuotas",
+    text: "Ofrece financiamiento a tus clientes sin desarrollar una app ni un sistema de crédito propio.",
+  },
+  {
+    title: "Panel de pedidos",
+    text: "Recibe, revisa y acepta pedidos de clientes con cupo aprobado en un solo lugar.",
+  },
+  {
+    title: "Pagos directos",
+    text: "Los pagos de las cuotas llegan directo a la cuenta de tu negocio. Kompra+ ordena el historial.",
+  },
+  {
+    title: "Visibilidad en el mapa",
+    text: "Aparece en el listado y mapa de tiendas aliadas con filtros por categoría y cuotas.",
+  },
+  {
+    title: "Tú defines el crédito",
+    text: "Cada tienda aliada otorga el crédito según sus condiciones y su política comercial.",
+  },
+  {
+    title: "Acompañamiento cercano",
+    text: "Te guiamos en la afiliación, configuración del catálogo y seguimiento de tus ventas.",
+  },
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Afiliación",
+    text: "Conocemos tu negocio y definimos juntos las condiciones de las compras a cuotas.",
+  },
+  {
+    n: "02",
+    title: "Configuración",
+    text: "Publicas tu catálogo, inicial y plazos disponibles dentro del ecosistema Kompra+.",
+  },
+  {
+    n: "03",
+    title: "Ventas",
+    text: "Tus clientes compran con su cupo aprobado desde la app, online o en el local.",
+  },
+  {
+    n: "04",
+    title: "Cobros",
+    text: "Recibes los pagos en tu cuenta y das seguimiento a cada plan desde el panel.",
+  },
+];
+---
+
+<Base title={title} meta_title={title} description={description}>
+  <!-- HERO -->
+  <section class="section-ph relative overflow-hidden">
+    <div class="absolute inset-0 -z-20 bg-gradient-to-b from-[#0E1A3D] via-[#12214A] to-[#0E1A3D]"></div>
+    <div class="absolute -top-20 right-0 size-96 rounded-full bg-[#1F4BFF]/25 blur-3xl -z-10"></div>
+    <div class="container">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDF2FF]/10 border border-[#7FA2FF]/30 text-[#EDF2FF] text-sm mb-6">
+          Soluciones Kompra+
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-h2 lg:text-h1 text-white mb-6">
+          Comprar a cuotas y vender más, <span class="text-[#7FA2FF]">en un mismo ecosistema</span>
+        </h1>
+        <p class="text-lg text-[#DCE6FF] mb-8">
+          Soluciones para personas que quieren comprar sin tarjeta y para tiendas
+          que quieren ofrecer crédito con un flujo claro, transparente y trazable.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href={playStore} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Descargar app</a>
+          <a href="/contact" class="btn btn-outline">Ser tienda aliada</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR PEOPLE -->
+  <section class="section bg-white text-[#0E1A3D]">
+    <div class="container">
+      <div class="max-w-3xl mb-12">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Para personas</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Compra a cuotas, sin tarjeta</h2>
+        <p class="text-lg text-[#0E1A3D]/75">
+          Todo lo que necesitas para comprar en tiendas aliadas con un plan claro
+          desde el primer día.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {userFeatures.map((f) => (
+          <div class="rounded-3xl bg-[#EDF2FF] p-6 border border-[#7FA2FF]/25">
+            <div class="size-12 rounded-2xl bg-white text-2xl grid place-items-center mb-4 border border-[#7FA2FF]/25">{f.icon}</div>
+            <h3 class="text-xl font-bold text-[#0E1A3D] mb-2">{f.title}</h3>
+            <p class="text-[#0E1A3D]/75">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR MERCHANTS -->
+  <section class="section bg-[#0E1A3D] text-[#EDF2FF]">
+    <div class="container">
+      <div class="max-w-3xl mb-12">
+        <p class="text-[#7FA2FF] font-semibold mb-2">Para tiendas aliadas</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-white mb-4">Vende a cuotas sin construir tu propia app</h2>
+        <p class="text-lg text-[#DCE6FF]">
+          Súmate a Kompra+ y convierte tu catálogo en una experiencia de compra a
+          crédito, con el control y la transparencia que tu negocio necesita.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {merchantFeatures.map((f) => (
+          <div class="rounded-3xl bg-[#15244D] p-6 border border-[#7FA2FF]/20">
+            <h3 class="text-xl font-bold text-white mb-2">{f.title}</h3>
+            <p class="text-[#DCE6FF]">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ONBOARDING -->
+  <section class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Cómo se integra</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Tu tienda lista en 4 pasos</h2>
+        <p class="text-lg text-[#0E1A3D]/75">Un proceso guiado para empezar a vender a cuotas sin fricción.</p>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        {steps.map((s) => (
+          <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25">
+            <div class="text-[#1F4BFF] font-bold text-sm mb-3">{s.n}</div>
+            <h3 class="text-xl font-bold mb-2 text-[#0E1A3D]">{s.title}</h3>
+            <p class="text-sm text-[#0E1A3D]/75">{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 rounded-2xl border-l-4 border-[#FF6A3D] bg-white p-5 text-[#0E1A3D] font-medium">
+        {disclaimer}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-white">
+    <div class="container grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Cuéntanos qué necesitas</h2>
+        <p class="text-lg text-[#0E1A3D]/75 mb-6">
+          Si quieres comprar con Kompra+ o sumar tu tienda al ecosistema, escríbenos
+          y te acompañamos en el siguiente paso.
+        </p>
+        <a href="/precios" class="btn btn-primary inline-flex">Ver planes y precios</a>
+      </div>
+      <LeadForm formId="soluciones-lead-form" title="Hablemos de tu caso" />
+    </div>
+  </section>
+</Base>

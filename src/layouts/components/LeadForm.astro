@@ -1,0 +1,136 @@
+---
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  formId?: string;
+}
+
+const {
+  title = "Hablemos",
+  subtitle = "Déjanos tus datos y te contactamos para descargar la app o sumarte como tienda aliada.",
+  formId = "lead-form",
+} = Astro.props;
+
+const fieldClass =
+  "w-full rounded-xl border border-[#7FA2FF]/40 bg-white px-4 py-3 text-[#0E1A3D] placeholder:text-[#0E1A3D]/45 outline-none focus:border-[#1F4BFF] focus:ring-2 focus:ring-[#1F4BFF]/20 transition-colors";
+---
+
+<div
+  class="rounded-3xl bg-[#EDF2FF] text-[#0E1A3D] p-6 md:p-8 border border-[#7FA2FF]/25 shadow-2xl"
+>
+  <h3 class="text-2xl font-bold text-[#0E1A3D] mb-2">{title}</h3>
+  <p class="text-sm text-[#0E1A3D]/70 mb-6">{subtitle}</p>
+
+  <form id={formId} class="js-lead-form space-y-4">
+    <div class="grid sm:grid-cols-2 gap-4">
+      <input
+        name="name"
+        required
+        placeholder="Nombre completo"
+        autocomplete="name"
+        class={fieldClass}
+      />
+      <input
+        name="email"
+        type="email"
+        required
+        placeholder="Correo electrónico"
+        autocomplete="email"
+        class={fieldClass}
+      />
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <input
+        name="phone"
+        type="tel"
+        placeholder="Teléfono (opcional)"
+        autocomplete="tel"
+        class={fieldClass}
+      />
+      <select name="type" class={fieldClass}>
+        <option value="Persona - quiero comprar con Kompra+">
+          Quiero comprar con Kompra+
+        </option>
+        <option value="Tienda - quiero ser aliado">
+          Quiero ser tienda aliada
+        </option>
+        <option value="Alianzas y prensa">Alianzas / prensa</option>
+      </select>
+    </div>
+
+    <textarea
+      name="message"
+      required
+      rows="4"
+      placeholder="Cuéntanos cómo podemos ayudarte"
+      class={`${fieldClass} resize-none`}
+    ></textarea>
+
+    <button type="submit" class="btn btn-primary w-full">
+      Enviar solicitud
+    </button>
+
+    <p
+      class="js-lead-status text-sm text-[#0E1A3D]/70 min-h-5"
+      role="status"
+      aria-live="polite"
+    >
+    </p>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__kompraLeadInit) return;
+    window.__kompraLeadInit = true;
+
+    document.addEventListener("submit", async (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      if (!form.classList.contains("js-lead-form")) return;
+
+      event.preventDefault();
+
+      const button = form.querySelector('button[type="submit"]');
+      const status = form.querySelector(".js-lead-status");
+      const data = new FormData(form);
+      const type = data.get("type") || "";
+      const message = data.get("message") || "";
+
+      const payload = {
+        name: data.get("name"),
+        email: data.get("email"),
+        phone: data.get("phone"),
+        message: "Tipo: " + type + "\n\n" + message,
+      };
+
+      if (button) button.disabled = true;
+      if (status) status.textContent = "Enviando...";
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+
+        if (res.ok && json.success) {
+          if (status) status.textContent = "¡Gracias! Te contactaremos pronto.";
+          form.reset();
+        } else {
+          if (status)
+            status.textContent =
+              json.error || "No se pudo enviar. Intenta de nuevo.";
+        }
+      } catch (error) {
+        if (status)
+          status.textContent =
+            "No se pudo enviar. Revisa tu conexión e intenta de nuevo.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  })();
+</script>

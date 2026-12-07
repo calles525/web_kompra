@@ -114,6 +114,82 @@ const { title, meta_title, description, image, noindex, canonical } =
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Page loader styles -->
+    <style is:inline>
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: radial-gradient(
+          120% 120% at 50% 0%,
+          #15244d 0%,
+          #0e1a3d 55%,
+          #09122b 100%
+        );
+        transition:
+          opacity 0.45s ease,
+          visibility 0.45s ease;
+      }
+      #page-loader.pl-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .pl-spinner {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+      }
+      .pl-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid rgba(127, 162, 255, 0.18);
+        border-top-color: #ff6a3d;
+        border-right-color: #1f4bff;
+        animation: pl-spin-rev 1s linear infinite;
+      }
+      .pl-logo {
+        width: 56px;
+        height: 56px;
+        animation: pl-spin 1.6s linear infinite;
+      }
+      .pl-wordmark {
+        font-family: Sora, sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.5px;
+        color: #edf2ff;
+      }
+      .pl-wordmark span {
+        color: #7fa2ff;
+      }
+      @keyframes pl-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pl-spin-rev {
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pl-ring,
+        .pl-logo {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript><style is:inline>#page-loader { display: none !important; }</style></noscript>
+
     <!-- GSAP CDN -->
     <script
       is:inline
@@ -138,6 +214,100 @@ const { title, meta_title, description, image, noindex, canonical } =
     <script is:inline type="module" src="/scripts/animations.js"></script>
   </head>
   <body>
+    <!-- Page loader -->
+    <div id="page-loader" role="status" aria-label="Cargando">
+      <div class="pl-spinner">
+        <span class="pl-ring"></span>
+        <img
+          class="pl-logo"
+          src="/images/logo kompra.svg"
+          alt="Kompra+"
+          width="56"
+          height="56"
+        />
+      </div>
+      <p class="pl-wordmark">Kompra<span>+</span></p>
+    </div>
+    <script is:inline>
+      (function () {
+        var loader = document.getElementById("page-loader");
+        if (!loader) return;
+        var start = Date.now();
+        var MIN_MS = 500;
+        var done = false;
+
+        function hide() {
+          if (done) return;
+          done = true;
+          var wait = Math.max(0, MIN_MS - (Date.now() - start));
+          setTimeout(function () {
+            loader.classList.add("pl-hidden");
+            loader.setAttribute("aria-hidden", "true");
+          }, wait);
+        }
+
+        if (document.readyState === "complete") {
+          hide();
+        } else {
+          window.addEventListener("load", hide);
+        }
+        setTimeout(hide, 5000);
+
+        document.addEventListener(
+          "click",
+          function (e) {
+            if (
+              e.defaultPrevented ||
+              e.button !== 0 ||
+              e.metaKey ||
+              e.ctrlKey ||
+              e.shiftKey ||
+              e.altKey
+            )
+              return;
+            var target = e.target;
+            if (!target || !target.closest) return;
+            var link = target.closest("a");
+            if (!link) return;
+            var href = link.getAttribute("href");
+            if (!href) return;
+            if (link.target === "_blank" || link.hasAttribute("download")) return;
+            if (
+              href.charAt(0) === "#" ||
+              href.indexOf("mailto:") === 0 ||
+              href.indexOf("tel:") === 0
+            )
+              return;
+            var url;
+            try {
+              url = new URL(link.href, location.href);
+            } catch (err) {
+              return;
+            }
+            if (url.origin !== location.origin) return;
+            if (
+              url.pathname === location.pathname &&
+              url.search === location.search &&
+              url.hash
+            )
+              return;
+            loader.classList.remove("pl-hidden");
+            loader.removeAttribute("aria-hidden");
+            start = Date.now();
+            done = false;
+          },
+          true
+        );
+
+        window.addEventListener("pageshow", function (ev) {
+          if (ev.persisted) {
+            loader.classList.add("pl-hidden");
+            loader.setAttribute("aria-hidden", "true");
+          }
+        });
+      })();
+    </script>
+
     {/* google tag manager noscript */}
     {
       config.google_tag_manager.enable && (

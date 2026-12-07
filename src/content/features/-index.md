@@ -16,7 +16,7 @@ banner:
     enable: true
     label: "Ver tiendas aliadas"
     link: "/integrations"
-  image: "/images/Kompra+_dashboard.png"
+  image: "/images/features/dashboard-mockup.png"
 
 partners:
   enable: true

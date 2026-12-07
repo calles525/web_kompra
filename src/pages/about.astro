@@ -1,269 +1,189 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Badge from "@/layouts/components/Badge.astro";
-import BrandsCarousel from "@/layouts/components/BrandsCarousel.astro";
-import CallToAction from "@/layouts/components/CallToAction.astro";
-import Faq from "@/layouts/components/Faq.astro";
-import GradientBlob from "@/layouts/components/GradientBlob.astro";
-import ImageMod from "@/layouts/components/ImageMod.astro";
-import OurStory from "@/layouts/components/OurStory.astro";
-import TeamCard from "@/layouts/components/TeamCard.astro";
-import { getListPage } from "@/lib/contentParser.astro";
-import { markdownify } from "@/lib/utils/textConverter";
-import Features from "@/partials/Features.astro";
-import Testimonial from "@/partials/Testimonial.astro";
-import type { About } from "@/types";
+import LeadForm from "@/layouts/components/LeadForm.astro";
+import config from "@/config/config.json";
 
-const about = await getListPage("about", "-index");
-const aboutData: About = about.data;
+const title = "Nosotros | Kompra+";
+const description =
+  "Kompra+ es el puente entre personas que compran a cuotas y tiendas aliadas que otorgan el crédito. Conoce nuestra misión, modelo y valores.";
+const playStore =
+  "https://play.google.com/store/apps/details?id=com.nexologic.kompramas";
+const disclaimer =
+  "Kompra+ te conecta con tiendas aliadas. El crédito lo otorga la tienda.";
+
+const stats = [
+  { value: "100%", label: "Plan visible antes de aceptar" },
+  { value: "2 pasos", label: "Para registrar tu pago" },
+  { value: "USD / Bs", label: "Pagos a tasa BCV" },
+  { value: "6 niveles", label: "Escalera de progreso" },
+];
+
+const roles = [
+  {
+    tag: "Usuario",
+    title: "Compra con claridad",
+    text: "Encuentra tiendas aliadas, revisa su cupo y acepta un plan que entiende desde el primer día.",
+  },
+  {
+    tag: "Kompra+",
+    title: "Conecta y organiza",
+    text: "Registra la compra, ordena el calendario de cuotas y lleva el historial de pagos.",
+  },
+  {
+    tag: "Tienda aliada",
+    title: "Otorga el crédito",
+    text: "Define las condiciones, recibe los pagos directo en su cuenta y da seguimiento a cada pedido.",
+  },
+];
+
+const values = [
+  { title: "Transparencia", text: "Todo el plan a la vista antes de aceptar. Sin letra pequeña." },
+  { title: "Simplicidad", text: "Un flujo en 4 pasos que cualquier persona puede entender." },
+  { title: "Confianza", text: "Datos cifrados y reglas claras para cada parte del ecosistema." },
+  { title: "Progreso", text: "Cada pago a tiempo abre más plazo y mejores oportunidades." },
+];
+
+const roadmap = [
+  { n: "01", title: "Escuchamos", text: "Entendemos las necesidades de compradores y comercios aliados." },
+  { n: "02", title: "Conectamos", text: "Integramos tiendas al ecosistema con reglas claras y trazables." },
+  { n: "03", title: "Acompañamos", text: "Damos soporte a usuarios y tiendas durante todo el plan." },
+  { n: "04", title: "Crecemos", text: "Mejoramos el producto con cada compra y cada pago a tiempo." },
+];
 ---
 
-<Base {...aboutData}>
-  <!-- Page Header -->
-  <section class="section-ph pb-20 overflow-hidden">
+<Base title={title} meta_title={title} description={description}>
+  <!-- HERO -->
+  <section class="section-ph relative overflow-hidden">
+    <div class="absolute inset-0 -z-20 bg-gradient-to-b from-[#0E1A3D] via-[#12214A] to-[#0E1A3D]"></div>
+    <div class="absolute top-20 -left-20 size-96 rounded-full bg-[#1F4BFF]/25 blur-3xl -z-10"></div>
     <div class="container">
-      <div class="lg:max-w-4xl mx-auto text-center">
-        <h1
-          class="hasHighlight mb-6"
-          set:html={markdownify(aboutData.page_header.title)}
-        />
-        <p class="mb-5 text-lg text-text">{aboutData.page_header.subtitle}</p>
-        <ImageMod
-          src={aboutData.page_header.image}
-          alt="Team collaboration meeting"
-          class="w-full h-auto object-cover aspect-video lg:aspect-1000/520 rounded-3xl mt-20"
-        />
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDF2FF]/10 border border-[#7FA2FF]/30 text-[#EDF2FF] text-sm mb-6">
+          Sobre Kompra+
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-h2 lg:text-h1 text-white mb-6">
+          Kompra+ conecta, <span class="text-[#7FA2FF]">la tienda acredita.</span>
+        </h1>
+        <p class="text-lg text-[#DCE6FF]">
+          Somos el puente entre personas y tiendas aliadas: registramos la compra,
+          ordenamos el plan y llevamos el historial. El crédito lo otorga cada
+          tienda aliada y los pagos van directo a su cuenta.
+        </p>
       </div>
-      <div
-        class="absolute inset-0 h-full w-full max-h-113 overflow-hidden -z-10"
-      >
-        <canvas class="heroSporeCanvas w-full opacity-70"></canvas>
-      </div>
-    </div>
-    <div
-      class="absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-300 -z-20 blur-2xl"
-      style="background: radial-gradient(circle, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, transparent) 20%, transparent 70%);"
-    >
-    </div>
-    <div class="absolute top-0 left-0 flex flex-col gap-6 -z-10">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="567"
-        height="558"
-        fill="none"
-      >
-        <g opacity=".5">
-          <g filter="url(#a-about)" style="mix-blend-mode: plus-lighter"
-            ><path
-              fill="url(#b-about)"
-              d="M-20.527-7.51 10.182-43l259.774 233.148-13.283 15.352-277.2-213.01Z"
-            ></path></g
-          >
-          <g filter="url(#c-about)" style="mix-blend-mode: plus-lighter"
-            ><path
-              fill="url(#d-about)"
-              d="M-52 13.659-20.788-25l267.328 224.459-13.502 16.722-285.04-202.522Z"
-            ></path></g
-          >
-          <g filter="url(#e-about)" style="mix-blend-mode: plus-lighter"
-            ><path
-              fill="url(#f-about)"
-              d="M-108.079-4.9-66.125-46l290.011 307.352-18.147 17.779-313.818-284.03Z"
-            ></path></g
-          >
-          <g filter="url(#g-about)"
-            ><ellipse
-              cx="143"
-              cy="252.378"
-              fill="var(--color-primary-light)"
-              fill-opacity=".5"
-              rx="143"
-              ry="252.378"
-              transform="scale(-1 1) rotate(46.133 191.203 -117.756)"
-            ></ellipse></g
-          >
-        </g>
-        <defs>
-          <filter
-            id="a-about"
-            width="338.484"
-            height="296.5"
-            x="-44.527"
-            y="-67"
-            color-interpolation-filters="sRGB"
-            filterUnits="userSpaceOnUse"
-            ><feFlood flood-opacity="0" result="BackgroundImageFix"
-            ></feFlood><feBlend
-              in="SourceGraphic"
-              in2="BackgroundImageFix"
-              result="shape"></feBlend><feGaussianBlur
-              result="effect1_foregroundBlur"
-              stdDeviation="12"></feGaussianBlur></filter
-          >
-          <filter
-            id="c-about"
-            width="346.541"
-            height="289.181"
-            x="-76.001"
-            y="-49"
-            color-interpolation-filters="sRGB"
-            filterUnits="userSpaceOnUse"
-            ><feFlood flood-opacity="0" result="BackgroundImageFix"
-            ></feFlood><feBlend
-              in="SourceGraphic"
-              in2="BackgroundImageFix"
-              result="shape"></feBlend><feGaussianBlur
-              result="effect1_foregroundBlur"
-              stdDeviation="12"></feGaussianBlur></filter
-          >
-          <filter
-            id="e-about"
-            width="379.965"
-            height="373.131"
-            x="-132.079"
-            y="-70"
-            color-interpolation-filters="sRGB"
-            filterUnits="userSpaceOnUse"
-            ><feFlood flood-opacity="0" result="BackgroundImageFix"
-            ></feFlood><feBlend
-              in="SourceGraphic"
-              in2="BackgroundImageFix"
-              result="shape"></feBlend><feGaussianBlur
-              result="effect1_foregroundBlur"
-              stdDeviation="12"></feGaussianBlur></filter
-          >
-          <filter
-            id="g-about"
-            width="914.454"
-            height="906.103"
-            x="-348.178"
-            y="-349.061"
-            color-interpolation-filters="sRGB"
-            filterUnits="userSpaceOnUse"
-            ><feFlood flood-opacity="0" result="BackgroundImageFix"
-            ></feFlood><feBlend
-              in="SourceGraphic"
-              in2="BackgroundImageFix"
-              result="shape"></feBlend><feGaussianBlur
-              result="effect1_foregroundBlur"
-              stdDeviation="125"></feGaussianBlur></filter
-          >
-          <linearGradient
-            id="b-about"
-            x1="-5.173"
-            x2="258.744"
-            y1="-25.255"
-            y2="203.106"
-            gradientUnits="userSpaceOnUse"
-            ><stop stop-color="var(--color-primary)"></stop><stop
-              offset="1"
-              stop-color="var(--color-primary)"
-              stop-opacity="0"></stop></linearGradient
-          >
-          <linearGradient
-            id="d-about"
-            x1="-36.394"
-            x2="235.144"
-            y1="-5.671"
-            y2="213.574"
-            gradientUnits="userSpaceOnUse"
-            ><stop stop-color="var(--color-primary)"></stop><stop
-              offset="1"
-              stop-color="var(--color-primary)"
-              stop-opacity="0"></stop></linearGradient
-          >
-          <linearGradient
-            id="f-about"
-            x1="-87.102"
-            x2="208.568"
-            y1="-25.45"
-            y2="276.359"
-            gradientUnits="userSpaceOnUse"
-            ><stop stop-color="var(--color-primary)"></stop><stop
-              offset="1"
-              stop-color="var(--color-primary)"
-              stop-opacity="0"></stop></linearGradient
-          >
-        </defs>
-      </svg>
     </div>
   </section>
-  <hr
-    class="h-px bg-linear-to-r from-transparent from-10% via-white/50 to-90% to-transparent border-0"
-  />
 
-  <!-- Trusted By Section -->
-  <BrandsCarousel />
-
-  <!-- Stats Section -->
-  {
-    aboutData.stats.enable && (
-      <section class="section relative">
-        <div class="container">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-            {aboutData.stats.items.map((stat: any) => (
-              <div class="text-center p-8 lg:p-10 lg:py-26 rounded-2xl bg-primary/10">
-                <div class="text-h2 lg:text-h1 leading-none font-bold font-secondary text-white mb-4">
-                  {stat.value}
-                </div>
-                <p class="text-text text-h6">{stat.label}</p>
-              </div>
-            ))}
+  <!-- STATS -->
+  <section class="bg-white">
+    <div class="container py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((s) => (
+          <div class="rounded-2xl bg-[#EDF2FF] p-6 text-center border border-[#7FA2FF]/25">
+            <div class="text-3xl lg:text-4xl font-bold text-[#1F4BFF] mb-2">{s.value}</div>
+            <p class="text-sm text-[#0E1A3D]/70">{s.label}</p>
           </div>
-        </div>
-        <div class="-translate-y-140">
-          <GradientBlob />
-        </div>
-      </section>
-    )
-  }
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <!-- CEO Letter Section -->
-  <OurStory />
+  <!-- MISSION -->
+  <section class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container grid lg:grid-cols-2 gap-6">
+      <div class="rounded-3xl bg-white p-8 border border-[#7FA2FF]/25">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Misión</p>
+        <h2 class="text-2xl font-bold text-[#0E1A3D] mb-4">Hacer simple comprar a cuotas</h2>
+        <p class="text-[#0E1A3D]/75">
+          Facilitar el acceso a compras a crédito sin tarjeta, con un plan claro y
+          una experiencia digital que conecta a las personas con tiendas de su confianza.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-[#0E1A3D] p-8 text-[#EDF2FF]">
+        <p class="text-[#FF6A3D] font-semibold mb-2">Visión</p>
+        <h2 class="text-2xl font-bold text-white mb-4">Un ecosistema de confianza</h2>
+        <p class="text-[#DCE6FF]">
+          Ser el puente que permite a más personas comprar y a más tiendas vender,
+          con reglas transparentes, datos protegidos y relaciones de largo plazo.
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <!-- Meet Our Team Section -->
-  {
-    aboutData.our_team.enable && (
-      <section class="section relative isolate overflow-hidden">
-        <div class="container">
-          <div class="section-container">
-            <div class="section-intro centralize">
-              <Badge title={aboutData.our_team.badge} />
-              <h2
-                class="title hasHighlight"
-                set:html={markdownify(aboutData.our_team.title)}
-              />
-            </div>
-            <div class="section-content">
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {aboutData.our_team.members.map((member: any) => (
-                  <TeamCard
-                    image={member.image}
-                    name={member.name}
-                    role={member.role}
-                  />
-                ))}
-              </div>
-            </div>
+  <!-- MODEL / ROLES -->
+  <section class="section bg-white text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Nuestro modelo</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Un puente claro entre personas y tiendas</h2>
+        <p class="text-lg text-[#0E1A3D]/75">Cada actor tiene un rol definido y todo queda registrado.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        {roles.map((r) => (
+          <div class="rounded-3xl bg-[#EDF2FF] p-7 border border-[#7FA2FF]/25">
+            <span class="inline-flex px-3 py-1 rounded-full bg-[#1F4BFF]/10 text-[#1F4BFF] text-xs font-semibold mb-4">{r.tag}</span>
+            <h3 class="text-xl font-bold text-[#0E1A3D] mb-2">{r.title}</h3>
+            <p class="text-[#0E1A3D]/75">{r.text}</p>
           </div>
+        ))}
+      </div>
+      <div class="mt-8 rounded-2xl border-l-4 border-[#FF6A3D] bg-[#EDF2FF] p-5 text-[#0E1A3D] font-medium">
+        {disclaimer}
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section bg-[#0E1A3D] text-[#EDF2FF]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[#7FA2FF] font-semibold mb-2">Nuestros valores</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-white mb-4">Lo que guía a Kompra+</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        {values.map((v) => (
+          <div class="rounded-3xl bg-[#15244D] p-7 border border-[#7FA2FF]/20">
+            <h3 class="text-xl font-bold text-white mb-2">{v.title}</h3>
+            <p class="text-[#DCE6FF]">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section bg-[#EDF2FF] text-[#0E1A3D]">
+    <div class="container">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-[#1F4BFF] font-semibold mb-2">Cómo trabajamos</p>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Un acompañamiento de principio a fin</h2>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        {roadmap.map((s) => (
+          <div class="rounded-3xl bg-white p-6 border border-[#7FA2FF]/25">
+            <div class="text-[#1F4BFF] font-bold text-sm mb-3">{s.n}</div>
+            <h3 class="text-xl font-bold mb-2 text-[#0E1A3D]">{s.title}</h3>
+            <p class="text-sm text-[#0E1A3D]/75">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-white">
+    <div class="container grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl sm:text-h3 md:text-h2 text-[#0E1A3D] mb-4">Sé parte del ecosistema</h2>
+        <p class="text-lg text-[#0E1A3D]/75 mb-6">
+          Escríbenos a {config.params.footer_email} o agenda una conversación con
+          el equipo para conocer Kompra+ más de cerca.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href={playStore} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Descargar app</a>
+          <a href="/soluciones" class="btn btn-outline">Ver soluciones</a>
         </div>
-      </section>
-    )
-  }
-
-  <!-- Core Values -->
-  {
-    aboutData.core_values.enable && (
-      <Features our_features={aboutData.core_values} />
-    )
-  }
-
-  <!-- Testimonials Section -->
-  <Testimonial />
-
-  <!-- FAQ -->
-  <Faq />
-
-  <!-- Call to Action -->
-  <CallToAction />
+      </div>
+      <LeadForm formId="about-lead-form" title="Hablemos" />
+    </div>
+  </section>
 </Base>
